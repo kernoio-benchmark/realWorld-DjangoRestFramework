@@ -1,0 +1,24 @@
+id: unauthenticated_request_returns_401
+description: |
+  Request to feed endpoint without authentication token.
+  Should return 401 Unauthorized per DRF authentication requirements.
+subject:
+  type: Endpoint
+  method: GET
+  path: /api/articles/feed/
+steps:
+- id: call_feed_endpoint
+  description: Call GET /api/articles/feed/ without Authorization header
+  action:
+    type: CallHttp
+    request: GET /api/articles/feed HTTP/1.1
+- id: assert_response
+  description: Verify 401 Unauthorized response
+  action:
+    type: HttpAssert
+    actual: '{{ call_feed_endpoint }}'
+    expected: |-
+      HTTP/1.1 401 Unauthorized
+      Content-Type: application/json
+
+      {"detail":"Authentication credentials were not provided."}

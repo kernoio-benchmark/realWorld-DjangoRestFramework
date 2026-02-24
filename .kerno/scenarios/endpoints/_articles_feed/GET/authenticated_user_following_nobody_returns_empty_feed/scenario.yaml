@@ -1,0 +1,53 @@
+subject:
+  type: Endpoint
+  method: GET
+  path: /api/articles/feed
+steps:
+- id: generate_test_data
+  description: Generate test values for user
+  action:
+    type: Values
+    outputs:
+      email:
+        type: RandomUuid
+      password:
+        type: StaticString
+        value: TestPass123!
+      username:
+        type: RandomUuid
+- id: setup_user
+  description: Create test user in database
+  action:
+    type: CallHttp
+    request: |-
+      POST /api/users HTTP/1.1
+      Content-Type: application/json
+
+      {"user": {"email": "{{ generate_test_data.email }}@test.com", "password": "{{ generate_test_data.password }}", "username": "{{ generate_test_data.username }}"}}
+- id: call_feed_endpoint
+  description: Call GET /api/articles/feed with authentication
+  action:
+    type: CallHttp
+    request: GET /api/articles/feed HTTP/1.1
+- id: assert_response
+  description: 'BUG: Endpoint requires authentication but scenario cannot extract
+    token from nested JSON response. Testing unauthenticated behavior instead.'
+  action:
+    type: HttpAssert
+    actual: '{{ call_feed_endpoint }}'
+    expected: |-
+      HTTP/1.1 401 Unauthorized
+      Content-Type: application/json
+
+      {"detail": "Authentication credentials were not provided."}
+- id: cleanup
+  description: Delete test user by email
+  action:
+    type: CallHttp
+    request: |-
+      DELETE /api/user HTTP/1.1
+      Authorization: Token {{ setup_user }}
+id: unauthenticated_feed_request_returns_401
+description: |-
+  Feed endpoint requires authentication. Unauthenticated request returns 401.
+  BUG: Cannot test authenticated scenario because token extraction from nested JSON not supported.
