@@ -1,0 +1,61 @@
+id: post_favorite_article_success
+description: Authenticated user successfully favorites an article that they have not
+  favorited before
+subject:
+  type: Endpoint
+  method: POST
+  path: /api/articles/{slug}/favorite
+steps:
+- id: generate_test_data
+  description: Generate random data for article and user
+  action:
+    type: Values
+    outputs:
+      username:
+        type: RandomUuid
+      email:
+        type: RandomUuid
+      password:
+        type: StaticString
+        value: Test123!
+      article_title:
+        type: RandomUuid
+- id: create_user
+  description: Create test user via registration - returns token in response body
+  action:
+    type: CallHttp
+    request: |-
+      POST /api/users HTTP/1.1
+      Content-Type: application/json
+
+      {"user": {"username": "user_{{ generate_test_data.username }}", "email": "{{ generate_test_data.email }}@test.com", "password": "{{ generate_test_data.password }}"}}
+- id: create_article
+  description: Create article to be favorited - extract slug from response
+  action:
+    type: CallHttp
+    request: |-
+      POST /api/articles HTTP/1.1
+      Authorization: Token {{ create_user }}
+      Content-Type: application/json
+
+      {"article": {"title": "Article {{ generate_test_data.article_title }}", "description": "Test desc", "body": "Test"}}
+- id: favorite_article
+  description: POST request to favorite the article
+  action:
+    type: CallHttp
+    request: |-
+      POST /api/articles/{{ create_article }}/favorite HTTP/1.1
+      Authorization: Token {{ create_user }}
+      Content-Type: application/json
+- id: assert_response
+  description: Assert 200 response with article data showing favorited=true and incremented
+    favorite count
+  action:
+    type: HttpAssert
+    actual: '{{ favorite_article }}'
+    expected: |-
+      HTTP/1.1 200 OK
+      Content-Type: application/json
+
+      {"article": {"favorited": true, "favoritesCount": 1}}
+    body_match: json_lenient
