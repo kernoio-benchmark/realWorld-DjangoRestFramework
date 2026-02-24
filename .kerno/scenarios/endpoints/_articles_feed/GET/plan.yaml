@@ -1,0 +1,154 @@
+add:
+- id: authenticated_user_with_followed_authors_articles_returns_200
+  description: |
+    Authenticated user requests feed when following authors who have published articles.
+    Should return 200 OK with articles from followed authors ordered by most recent first.
+    NOTE: Production code has a bug - response uses 'comments' key instead of 'articles'.
+  subject:
+    type: Endpoint
+    method: GET
+    path: /api/articles/feed/
+  steps:
+  - id: generate_test_data
+    description: Generate test values for users and articles
+    action:
+      type: Unimplemented
+      intended_type: Values
+  - id: setup_users_and_follows
+    description: Create test user (reader) and two authors, establish follow relationships
+    action:
+      type: Unimplemented
+      intended_type: ExecuteSql
+  - id: setup_articles
+    description: Create articles for followed authors with different timestamps to
+      test ordering
+    action:
+      type: Unimplemented
+      intended_type: ExecuteSql
+  - id: generate_token
+    description: Generate JWT for the authenticated reader user
+    action:
+      type: Unimplemented
+      intended_type: GenerateJwt
+  - id: call_feed_endpoint
+    description: Call GET /api/articles/feed/ with authentication
+    action:
+      type: Unimplemented
+      intended_type: CallHttp
+  - id: assert_response
+    description: |
+      Verify 200 OK response with articles from followed authors.
+      BUG: Response has 'comments' key instead of 'articles' (documenting actual behavior).
+      Verify articles are ordered by most recent first.
+    action:
+      type: Unimplemented
+      intended_type: HttpAssert
+  - id: cleanup
+    description: Remove test articles, follow relationships, and users
+    action:
+      type: Unimplemented
+      intended_type: ExecuteSql
+- id: authenticated_user_following_nobody_returns_empty_feed
+  description: |
+    Authenticated user who doesn't follow any authors requests feed.
+    Should return 200 OK with empty articles list.
+  subject:
+    type: Endpoint
+    method: GET
+    path: /api/articles/feed/
+  steps:
+  - id: generate_test_data
+    description: Generate test values for user
+    action:
+      type: Unimplemented
+      intended_type: Values
+  - id: setup_user
+    description: Create test user who doesn't follow anyone
+    action:
+      type: Unimplemented
+      intended_type: ExecuteSql
+  - id: generate_token
+    description: Generate JWT for the authenticated user
+    action:
+      type: Unimplemented
+      intended_type: GenerateJwt
+  - id: call_feed_endpoint
+    description: Call GET /api/articles/feed/ with authentication
+    action:
+      type: Unimplemented
+      intended_type: CallHttp
+  - id: assert_response
+    description: |
+      Verify 200 OK with empty feed (articleCount: 0).
+      BUG: Response has 'comments' key instead of 'articles'.
+    action:
+      type: Unimplemented
+      intended_type: HttpAssert
+  - id: cleanup
+    description: Remove test user
+    action:
+      type: Unimplemented
+      intended_type: ExecuteSql
+- id: unauthenticated_request_returns_401
+  description: |
+    Request to feed endpoint without authentication token.
+    Should return 401 Unauthorized per DRF authentication requirements.
+  subject:
+    type: Endpoint
+    method: GET
+    path: /api/articles/feed/
+  steps:
+  - id: call_feed_endpoint
+    description: Call GET /api/articles/feed/ without Authorization header
+    action:
+      type: Unimplemented
+      intended_type: CallHttp
+  - id: assert_response
+    description: Verify 401 Unauthorized response
+    action:
+      type: Unimplemented
+      intended_type: HttpAssert
+- id: authenticated_user_followed_authors_no_articles_returns_empty
+  description: |
+    Authenticated user follows authors but those authors haven't published any articles.
+    Should return 200 OK with empty feed.
+  subject:
+    type: Endpoint
+    method: GET
+    path: /api/articles/feed/
+  steps:
+  - id: generate_test_data
+    description: Generate test values for users
+    action:
+      type: Unimplemented
+      intended_type: Values
+  - id: setup_users_and_follows
+    description: Create test user and authors with follow relationships but no articles
+    action:
+      type: Unimplemented
+      intended_type: ExecuteSql
+  - id: generate_token
+    description: Generate JWT for the authenticated user
+    action:
+      type: Unimplemented
+      intended_type: GenerateJwt
+  - id: call_feed_endpoint
+    description: Call GET /api/articles/feed/ with authentication
+    action:
+      type: Unimplemented
+      intended_type: CallHttp
+  - id: assert_response
+    description: |
+      Verify 200 OK with empty feed (articleCount: 0).
+      BUG: Response has 'comments' key instead of 'articles'.
+    action:
+      type: Unimplemented
+      intended_type: HttpAssert
+  - id: cleanup
+    description: Remove test users and follow relationships
+    action:
+      type: Unimplemented
+      intended_type: ExecuteSql
+untouched: []
+check: []
+remove: []
