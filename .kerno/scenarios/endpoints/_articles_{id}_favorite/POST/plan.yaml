@@ -1,7 +1,7 @@
 add:
 - id: post_favorite_article_success
   description: Authenticated user successfully favorites an article that they have
-    not favorited before
+    not favorited before - returns 200 OK with favorited=true
   subject:
     type: Endpoint
     method: POST
@@ -22,29 +22,67 @@ add:
     action:
       type: Unimplemented
       intended_type: CallHttp
-  - id: generate_token
-    description: Generate JWT token for the authenticated user
-    action:
-      type: Unimplemented
-      intended_type: GenerateJwt
   - id: favorite_article
     description: POST request to favorite the article
     action:
       type: Unimplemented
       intended_type: CallHttp
   - id: assert_response
-    description: Assert 200 response with article data showing favorited=true and
-      incremented favorite count
+    description: Assert 200 OK response with article data showing favorited=true and
+      favoritesCount incremented
     action:
       type: Unimplemented
       intended_type: HttpAssert
   - id: cleanup
-    description: Clean up test data (article and user)
+    description: Clean up test data from database
+    action:
+      type: Unimplemented
+      intended_type: ExecuteSql
+- id: post_favorite_article_already_favorited
+  description: Request to favorite an article that is already favorited by the user
+    returns 200 OK with error in body
+  subject:
+    type: Endpoint
+    method: POST
+    path: /api/articles/{slug}/favorite
+  steps:
+  - id: generate_test_data
+    description: Generate random data for article and user
+    action:
+      type: Unimplemented
+      intended_type: Values
+  - id: create_user
+    description: Create a test user via registration endpoint
+    action:
+      type: Unimplemented
+      intended_type: CallHttp
+  - id: create_article
+    description: Create a test article to be favorited
+    action:
+      type: Unimplemented
+      intended_type: CallHttp
+  - id: favorite_article_first_time
+    description: POST request to favorite the article for the first time
+    action:
+      type: Unimplemented
+      intended_type: CallHttp
+  - id: favorite_article_again
+    description: POST request to favorite the same article again
+    action:
+      type: Unimplemented
+      intended_type: CallHttp
+  - id: assert_already_favorited_error
+    description: Assert 200 OK response with error body indicating already favorited
+    action:
+      type: Unimplemented
+      intended_type: HttpAssert
+  - id: cleanup
+    description: Clean up test data from database
     action:
       type: Unimplemented
       intended_type: ExecuteSql
 - id: post_favorite_article_unauthenticated
-  description: Request without authentication token returns 401 or 403 Unauthorized
+  description: Request without authentication token returns 401 Unauthorized
   subject:
     type: Endpoint
     method: POST
@@ -55,6 +93,11 @@ add:
     action:
       type: Unimplemented
       intended_type: Values
+  - id: create_user
+    description: Create a test user to author the article
+    action:
+      type: Unimplemented
+      intended_type: CallHttp
   - id: create_article
     description: Create a test article via authenticated request
     action:
@@ -66,17 +109,18 @@ add:
       type: Unimplemented
       intended_type: CallHttp
   - id: assert_unauthorized
-    description: Assert 401 or 403 response indicating authentication required
+    description: Assert 401 Unauthorized response
     action:
       type: Unimplemented
       intended_type: HttpAssert
   - id: cleanup
-    description: Clean up test article
+    description: Clean up test article and user
     action:
       type: Unimplemented
       intended_type: ExecuteSql
 - id: post_favorite_article_not_found
-  description: Request to favorite a non-existent article returns 404 Not Found
+  description: Request to favorite a non-existent article returns 404 Not Found with
+    error message
   subject:
     type: Endpoint
     method: POST
@@ -92,71 +136,18 @@ add:
     action:
       type: Unimplemented
       intended_type: CallHttp
-  - id: generate_token
-    description: Generate JWT token for the authenticated user
-    action:
-      type: Unimplemented
-      intended_type: GenerateJwt
   - id: favorite_nonexistent_article
-    description: POST request to favorite an article that does not exist
+    description: POST request to favorite an article slug that does not exist
     action:
       type: Unimplemented
       intended_type: CallHttp
   - id: assert_not_found
-    description: Assert 404 response with error message
+    description: Assert 404 Not Found response with Bad Request error message
     action:
       type: Unimplemented
       intended_type: HttpAssert
   - id: cleanup
     description: Clean up test user
-    action:
-      type: Unimplemented
-      intended_type: ExecuteSql
-- id: post_favorite_article_already_favorited
-  description: Request to favorite an article that is already favorited by the user
-    returns error response
-  subject:
-    type: Endpoint
-    method: POST
-    path: /api/articles/{slug}/favorite
-  steps:
-  - id: generate_test_data
-    description: Generate random data for article and user
-    action:
-      type: Unimplemented
-      intended_type: Values
-  - id: create_user
-    description: Create a test user via registration endpoint
-    action:
-      type: Unimplemented
-      intended_type: CallHttp
-  - id: create_article
-    description: Create a test article to be favorited
-    action:
-      type: Unimplemented
-      intended_type: CallHttp
-  - id: generate_token
-    description: Generate JWT token for the authenticated user
-    action:
-      type: Unimplemented
-      intended_type: GenerateJwt
-  - id: favorite_article_first_time
-    description: POST request to favorite the article for the first time
-    action:
-      type: Unimplemented
-      intended_type: CallHttp
-  - id: favorite_article_again
-    description: POST request to favorite the same article again
-    action:
-      type: Unimplemented
-      intended_type: CallHttp
-  - id: assert_already_favorited_error
-    description: Assert response contains error message about already favorited article
-    action:
-      type: Unimplemented
-      intended_type: HttpAssert
-  - id: cleanup
-    description: Clean up test data (article and user)
     action:
       type: Unimplemented
       intended_type: ExecuteSql
