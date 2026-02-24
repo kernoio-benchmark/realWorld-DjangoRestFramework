@@ -1,0 +1,43 @@
+{
+  "response": [
+    {
+      "type": "ai.koog.prompt.message.Message.Assistant",
+      "parts": [
+        {
+          "type": "text",
+          "text": "/api/articles/{id}/favorite/"
+        }
+      ],
+      "metaInfo": {
+        "timestamp": "2026-02-24T13:27:42.587836029Z",
+        "totalTokensCount": 901,
+        "inputTokensCount": 889,
+        "outputTokensCount": 12
+      },
+      "finishReason": "end_turn"
+    }
+  ],
+  "request": {
+    "prompt": {
+      "messages": [
+        {
+          "type": "ai.koog.prompt.message.Message.User",
+          "parts": [
+            {
+              "type": "text",
+              "text": "Determine which base path (if any) applies to this endpoint.\n\nEndpoint: POST /articles/{id}/favorite/\n\nReturn the fully qualified path. If no base path applies, return the endpoint path unchanged.\nReturn ONLY the path, nothing else (no markdown, no explanation).\n\nAvailable base paths:\n# /\n## articles/urls.py\n```py\n    path('', include(article_router.urls))\n```\n# /api/articles\n## articles/tests.py\n```py\n        url = '/api/articles'\n```\n## articles/tests.py\n```py\n        url = '/api/articles'\n```\n# /api/articles/feed\n## articles/tests.py\n```py\n        url = '/api/articles/feed'\n```\n# /api/articles/{id}/comments\n## comments/tests.py\n```py\n        url = f'/api/articles/{self.article.slug}/comments'\n```\n## comments/tests.py\n```py\n        url = f'/api/articles/{self.article.slug}/comments'\n```\n# /api/articles/{id}/comments/{id}\n## comments/tests.py\n```py\n        url = f'/api/articles/{self.article.slug}/comments/{self.comment.id}'\n```\n# /api/articles/{slug}\n## articles/tests.py\n```py\n        url = f'/api/articles/{article.slug}'\n```\n## articles/tests.py\n```py\n        url = f'/api/articles/{article.slug}'\n```\n# /api/articles/{slug}/favorite\n## articles/tests.py\n```py\n        url = f'/api/articles/{article.slug}/favorite'\n```\n## articles/tests.py\n```py\n        url = f'/api/articles/{article.slug}/favorite'\n```\n# /api/tags\n## articles/tests.py\n```py\n        url = '/api/tags'\n```\n# /articles/{slug}/comments\n## comments/urls.py\n```py\n    path('articles/<str:slug>/comments', views.CommentView.as_view(), name='comment-article'),\n```\n# /articles/{slug}/comments/{id}\n## comments/urls.py\n```py\n    path('articles/<str:slug>/comments/<int:id>', views.DeleteCommentView.as_view(), name='comment-delete'),\n```\n# /profiles\n## accounts/urls.py\n```py\nprofile_router.register('profiles', views.ProfileDetailView)\n```\n# /user\n## accounts/urls.py\n```py\n    path('user', views.UserView.as_view(), name='user-account'),\n```\n# /users\n## accounts/urls.py\n```py\n    path('users', views.account_registration, name=\"account-registration\"),\n```\n# /users/login\n## accounts/urls.py\n```py\n    path('users/login', views.account_login, name='account-login'),\n```\n# admin/\n## config/urls.py\n```py\n    path('admin/', admin.site.urls),\n```\n# api/\n## config/urls.py\n```py\n    path(f'{api_prefix}/', include('accounts.urls')),\n```\n## config/urls.py\n```py\n    path(f'{api_prefix}/', include('articles.urls')),\n```\n## config/urls.py\n```py\n    path(f'{api_prefix}/', include('comments.urls'))\n```\n# static/\n## config/settings.py\n```py\nSTATIC_URL = 'static/'\n```\n# swagger/\n## config/urls.py\n```py\n    path('swagger/', schema_view.with_ui('swagger', cache_timeout=0), name='schema-redoc'),\n```"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:27:41.217336165Z"
+          }
+        }
+      ],
+      "id": "",
+      "params": {
+        "temperature": 1.0,
+        "maxTokens": 64000
+      }
+    }
+  }
+}

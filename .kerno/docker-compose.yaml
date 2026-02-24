@@ -25,11 +25,14 @@ services:
       postgres:
         condition: service_healthy
     environment:
-      - DJANGO_SETTINGS_MODULE=conduit.settings
       - POSTGRES_DB=test_db
       - POSTGRES_USER=test_user
       - POSTGRES_PASSWORD=test_password
-      - DATABASE_URL=postgresql://test_user:test_password@postgres:5432/test_db
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=test_db
+      - DB_USER=test_user
+      - DB_PASSWORD=test_password
     ports:
       - "8000"
     command: >
