@@ -1,0 +1,77 @@
+{
+  "response": [
+    {
+      "type": "ai.koog.prompt.message.Message.Assistant",
+      "parts": [
+        {
+          "type": "text",
+          "text": "# OpenAPI v3.0 Security Schemes\n\n```yaml\ncomponents:\n  securitySchemes:\n    BearerAuth:\n      type: http\n      scheme: bearer\n      bearerFormat: JWT\n      description: |\n        JWT-based authentication using Simple JWT (djangorestframework-simplejwt).\n        \n        **Usage:**\n        - Include the JWT access token in the Authorization header as: `Authorization: Bearer <token>`\n        - Tokens are obtained through authentication endpoints (typically /token/ or /api/token/)\n        - The JWT should contain standard claims including user identification\n        \n        **Expected Token Claims:**\n        - `user_id`: Identifier of the authenticated user\n        - `exp`: Expiration timestamp\n        - `iat`: Issued at timestamp\n        - `jti`: JWT ID (unique identifier)\n        - Additional claims may include user permissions and roles\n    \n    TokenAuth:\n      type: apiKey\n      in: header\n      name: Authorization\n      description: |\n        Token-based authentication using Django REST Framework's token authentication.\n        \n        **Usage:**\n        - Include the token in the Authorization header as: `Authorization: Token <token>`\n        - Tokens are typically created per user and stored in the database\n        - This is a simpler alternative to JWT for stateful authentication\n        \n        **Implementation:**\n        - The application supports both JWT and Token authentication schemes\n        - The appropriate scheme depends on the endpoint configuration\n        - Test code shows usage: `HTTP_AUTHORIZATION='Token ' + self.access_token`\n\nsecurity:\n  - BearerAuth: []\n  - TokenAuth: []\n```\n\n## Summary\n\nThe application uses a **dual authentication scheme**:\n\n1. **JWT Authentication (Primary)**: Using `djangorestframework-simplejwt` for stateless, token-based authentication with JWT tokens containing user claims\n2. **Token Authentication (Alternative)**: Using Django REST Framework's built-in token authentication for simpler, stateful authentication\n\nBoth schemes are configured in the REST framework settings and can be used interchangeably depending on the endpoint requirements."
+        }
+      ],
+      "metaInfo": {
+        "timestamp": "2026-02-24T13:24:12.937268364Z",
+        "totalTokensCount": 675,
+        "inputTokensCount": 197,
+        "outputTokensCount": 478
+      },
+      "finishReason": "end_turn"
+    }
+  ],
+  "request": {
+    "prompt": {
+      "messages": [
+        {
+          "type": "ai.koog.prompt.message.Message.System",
+          "parts": [
+            {
+              "text": "You are a knowledgeable polyglot engineer and able to understand what external dependencies a software application\nrequires from reading the source files of an application."
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:24:03.321837821Z"
+          }
+        },
+        {
+          "type": "ai.koog.prompt.message.Message.System",
+          "parts": [
+            {
+              "text": "# Relevant Code Context\n### comments/tests.py\n#### Lines:20-22\n```py\n        self.client.credentials(\n            HTTP_AUTHORIZATION='Token ' + self.access_token\n        )\n```\n### config/settings.py\n#### Lines:148-150\n```py\n        'rest_framework_simplejwt.authentication.JWTAuthentication',\n    ]\n}\n```"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:24:03.341544137Z"
+          }
+        },
+        {
+          "type": "ai.koog.prompt.message.Message.User",
+          "parts": [
+            {
+              "type": "text",
+              "text": "Your task will follow next:"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:24:03.343012183Z"
+          }
+        },
+        {
+          "type": "ai.koog.prompt.message.Message.User",
+          "parts": [
+            {
+              "type": "text",
+              "text": "# Task\nSpecify the security schemes used by the SUT for securing its end points\n\nRespond with an OpenAPI v3.0 formatted yaml section\nInclude a brief summary on how the application uses the scheme, for example the expected claims on a token for Bearer Auth\n--ANTHROPIC-CACHE--"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:24:03.34341173Z"
+          }
+        }
+      ],
+      "id": "",
+      "params": {
+        "temperature": 1.0,
+        "maxTokens": 64000
+      }
+    }
+  }
+}

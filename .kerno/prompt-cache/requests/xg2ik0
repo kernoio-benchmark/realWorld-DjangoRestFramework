@@ -1,0 +1,77 @@
+{
+  "response": [
+    {
+      "type": "ai.koog.prompt.message.Message.Assistant",
+      "parts": [
+        {
+          "type": "text",
+          "text": "Looking at the code context provided, I can identify the environment variables used for configuring the application:\n\n<KEY>DJANGO_SETTINGS_MODULE</KEY>\n<KEY>POSTGRES_USER</KEY>\n<KEY>POSTGRES_PASSWORD</KEY>\n<KEY>POSTGRES_DB</KEY>"
+        }
+      ],
+      "metaInfo": {
+        "timestamp": "2026-02-24T13:24:05.746170056Z",
+        "totalTokensCount": 317,
+        "inputTokensCount": 247,
+        "outputTokensCount": 70
+      },
+      "finishReason": "end_turn"
+    }
+  ],
+  "request": {
+    "prompt": {
+      "messages": [
+        {
+          "type": "ai.koog.prompt.message.Message.System",
+          "parts": [
+            {
+              "text": "You are a knowledgeable polyglot engineer and able to understand what external dependencies a software application\nrequires from reading the source files of an application."
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:24:03.444443293Z"
+          }
+        },
+        {
+          "type": "ai.koog.prompt.message.Message.System",
+          "parts": [
+            {
+              "text": "# Relevant Code Context\n### config/wsgi.py\n#### Lines:14-14\n```py\nos.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')\n```\n### docker-compose.yml\n#### Lines:27-27\n```yml\n      - POSTGRES_USER=postgres\n```\n#### Lines:28-28\n```yml\n      - POSTGRES_PASSWORD=0000\n```\n#### Lines:29-29\n```yml\n      - POSTGRES_DB=postgres\n```\n### manage.py\n#### Lines:9-9\n```py\n    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')\n```"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:24:03.444650936Z"
+          }
+        },
+        {
+          "type": "ai.koog.prompt.message.Message.User",
+          "parts": [
+            {
+              "type": "text",
+              "text": "Your task will follow next:"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:24:03.444659996Z"
+          }
+        },
+        {
+          "type": "ai.koog.prompt.message.Message.User",
+          "parts": [
+            {
+              "type": "text",
+              "text": "# Task\nDetermine which environment variables are for configuring the SUT\n# Desired Outcomes\nReturn in the format <KEY> with one per line with NOTHING ELSE in your output\n--ANTHROPIC-CACHE--"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:24:03.444675126Z"
+          }
+        }
+      ],
+      "id": "",
+      "params": {
+        "temperature": 1.0,
+        "maxTokens": 64000
+      }
+    }
+  }
+}

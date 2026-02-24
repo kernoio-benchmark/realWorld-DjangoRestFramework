@@ -1,0 +1,203 @@
+{
+  "response": [
+    {
+      "type": "ai.koog.prompt.message.Message.Assistant",
+      "parts": [
+        {
+          "type": "text",
+          "text": "{\"externalServices\":[],\"securitySchemes\":[],\"envVars\":[]}"
+        }
+      ],
+      "metaInfo": {
+        "timestamp": "2026-02-24T13:23:23.727798801Z",
+        "totalTokensCount": 4489,
+        "inputTokensCount": 3308,
+        "outputTokensCount": 1181
+      },
+      "finishReason": "stop"
+    }
+  ],
+  "request": {
+    "prompt": {
+      "messages": [
+        {
+          "type": "ai.koog.prompt.message.Message.System",
+          "parts": [
+            {
+              "text": "You are a precise code analyzer. Extract only what is explicitly present in the code or derivable from the file path.\nDo not speculate, infer, or guess about what might exist - only report what you can directly observe.\nWhen uncertain, return empty results rather than guessing.\n"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:23:13.499553532Z"
+          }
+        },
+        {
+          "type": "ai.koog.prompt.message.Message.User",
+          "parts": [
+            {
+              "type": "text",
+              "text": "# staticfiles/rest_framework/docs/css/base.e630f8f4990e.css\nNote: the following text has been prefixed with line numbers and a | which is not part of the original content\n```css\n1|h1 {\n2|    font-size: 45px;\n3|}\n4|\n5|.intro-code {\n6|    margin-top: 20px;\n7|}\n8|\n9|pre.highlight code * {\n10|  white-space: nowrap;    /* this sets all children inside to nowrap */\n11|}\n12|\n13|pre.highlight {\n14|  overflow-x: auto;       /* this sets the scrolling in x */\n15|}\n16|\n17|pre.highlight code {\n18|  white-space: pre;       /* forces <code> to respect <pre> formatting */\n19|}\n20|\n21|.main-container {\n22|  padding-left: 30px;\n23|  padding-right: 30px;\n24|}\n25|\n26|.btn:focus,\n27|.btn:focus:active {\n28|  outline: none;\n29|}\n30|\n31|.sidebar {\n32|  overflow: auto;\n33|  font-family: verdana, sans-serif;\n34|  font-size: 12px;\n35|  font-weight: 200;\n36|  background-color: #2e353d;\n37|  position: fixed;\n38|  top: 0px;\n39|  width: 225px;\n40|  height: 100%;\n41|  color: #FFF;\n42|}\n43|\n44|.sidebar .brand {\n45|    background-color: #23282e;\n46|    display: block;\n47|    text-align: center;\n48|    padding: 25px 0;\n49|    margin-top: 0;\n50|    margin-bottom: 0;\n51|}\n52|\n53|.sidebar .brand a {\n54|    color: #FFF;\n55|}\n56|\n57|.sidebar .brand a:hover,\n58|.sidebar .brand a:active,\n59|.sidebar .brand a:focus {\n60|  text-decoration: none;\n61|}\n62|\n63|.sidebar .toggle-btn {\n64|  display: none;\n65|}\n66|\n67|.sidebar .menu-list {\n68|  width: inherit;\n69|}\n70|\n71|.sidebar .menu-list ul,\n72|.sidebar .menu-list li {\n73|  background: #2e353d;\n74|  list-style: none;\n75|  padding: 0px;\n76|  margin: 0px;\n77|  line-height: 35px;\n78|  cursor: pointer;\n79|}\n80|\n81|.sidebar .menu-list ul :not(collapsed) .arrow:before,\n82|.sidebar .menu-list li :not(collapsed) .arrow:before {\n83|  font-family: FontAwesome;\n84|  content: \"\\f078\";\n85|  display: inline-block;\n86|  padding-left: 10px;\n87|  padding-right: 10px;\n88|  vertical-align: middle;\n89|  float: right;\n90|}\n91|\n92|.sidebar .menu-list ul .active,\n93|.sidebar .menu-list li .active {\n94|  border-left: 3px solid #d19b3d;\n95|  background-color: #4f5b69;\n96|}\n97|\n98|.sidebar .menu-list ul .sub-menu li.active,\n99|.sidebar .menu-list li .sub-menu li.active {\n100|  color: #d19b3d;\n101|}\n102|\n103|.sidebar .menu-list ul .sub-menu li.active a,\n104|.sidebar .menu-list li .sub-menu li.active a {\n105|  color: #d19b3d;\n106|}\n107|\n108|.sidebar .menu-list ul .sub-menu li,\n109|.sidebar .menu-list li .sub-menu li {\n110|  background-color: #181c20;\n111|  border: none;\n112|  border-bottom: 1px solid #23282e;\n113|  margin-left: 0px;\n114|  line-height: 1.4;\n115|  padding-top: 10px;\n116|  padding-bottom: 10px;\n117|  padding-right: 10px;\n118|  padding-left: 25px;\n119|}\n120|\n121|.sidebar .menu-list ul .sub-menu li:hover,\n122|.sidebar .menu-list li .sub-menu li:hover {\n123|  background-color: #020203;\n124|}\n125|\n126|\n127|.sidebar .menu-list ul .sub-menu li a,\n128|.sidebar .menu-list li .sub-menu li a {\n129|  display: block;\n130|}\n131|\n132|.sidebar .menu-list ul .sub-menu li a:before,\n133|.sidebar .menu-list li .sub-menu li a:before {\n134|  font-family: FontAwesome;\n135|  font-size: 14px;\n136|  font-weight: bold;\n137|  content: \"\\f105\";\n138|  display: inline;\n139|  vertical-align: middle;\n140|  padding-left: 0;\n141|  padding-right: 7px;\n142|  margin-left: -12px;\n143|}\n144|\n145|.sidebar .menu-list li {\n146|  padding-left: 0px;\n147|  border-left: 3px solid #2e353d;\n148|  border-bottom: 1px solid #23282e;\n149|}\n150|\n151|.sidebar .menu-list li a {\n152|  text-decoration: none;\n153|  color: white;\n154|}\n155|\n156|.sidebar .menu-list li a i {\n157|  padding-left: 10px;\n158|  width: 20px;\n159|  padding-right: 20px;\n160|}\n161|\n162|.sidebar .menu-list li:hover {\n163|  border-left: 3px solid #d19b3d;\n164|  background-color: #4f5b69;\n165|  -webkit-transition: all 1s ease;\n166|  -moz-transition: all 1s ease;\n167|  -o-transition: all 1s ease;\n168|  -ms-transition: all 1s ease;\n169|  transition: all 1s ease;\n170|}\n171|\n172|.sidebar #menu-content {\n173|  padding-bottom: 70px;\n174|}\n175|\n176|body {\n177|  margin: 0px;\n178|  padding: 0px;\n179|}\n180|\n181|.coredocs-section-title {\n182|    margin-top: 20px;\n183|    padding-bottom: 10px;\n184|    border-bottom: 1px solid lightgrey;\n185|}\n186|\n187|.coredocs-link-title a,\n188|.coredocs-section-title a {\n189|  display: none;\n190|}\n191|\n192|.coredocs-link-title a,\n193|.coredocs-section-title a {\n194|  text-decoration: none;\n195|}\n196|\n197|.coredocs-link-title:hover a,\n198|.coredocs-section-title:hover a {\n199|  display: inline;\n200|  font-size: 20px;\n201|}\n202|\n203|.coredocs-section-title:last-child {\n204|    margin-top: 0;\n205|}\n206|\n207|\n208|/* @group Language Switcher */\n209|\n210|.sidebar .menu-list.menu-list-bottom {\n211|    margin-bottom: 0;\n212|    position: fixed;\n213|    width: inherit;\n214|    bottom: 0;\n215|    left: 0;\n216|    right: 0;\n217|    border-top: 1px solid #23282e;\n218|}\n219|\n220|.sidebar .menu-list-bottom li span {\n221|  float: right;\n222|  margin-right: 20px;\n223|  color: #d19b3d;\n224|}\n225|\n226|/* @end Language Switcher */\n227|\n228|\n229|/* @group Docs Content */\n230|\n231|.docs-content .meta .label {\n232|    vertical-align: middle;\n233|    font-size: 14px;\n234|    font-weight: normal;\n235|}\n236|\n237|.docs-content .meta code {\n238|    vertical-align: middle;\n239|    padding: .2em .6em .3em;\n240|    font-size: 14px;\n241|}\n242|\n243|.docs-content .btn {\n244|  font-size: inherit;\n245|}\n246|\n247|.code-samples pre {\n248|  margin-top: 20px;\n249|}\n250|\n251|/* @end Docs Content */\n252|\n253|\n254|@media (max-width: 767px) {\n255|  .main-container {\n256|    padding-left: 15px;\n257|    padding-right: 15px;\n258|  }\n259|\n260|  .sidebar {\n261|    position: relative;\n262|    width: 100%;\n263|    margin-bottom: 10px;\n264|    overflow: visible;\n265|  }\n266|\n267|  .sidebar .toggle-btn {\n268|    display: block;\n269|    cursor: pointer;\n270|    position: absolute;\n271|    right: 10px;\n272|    top: 10px;\n273|    z-index: 10 !important;\n274|    padding: 3px;\n275|    width: 40px;\n276|    text-align: center;\n277|  }\n278|\n279|  .sidebar .menu-list.menu-list-bottom {\n280|    position: static;\n281|  }\n282|\n283|  .sidebar .brand {\n284|    margin-top: 0;\n285|    margin-bottom: 0;\n286|\n287|    text-align: left !important;\n288|    font-size: 22px;\n289|    padding: 0;\n290|    padding-left: 20px;\n291|    line-height: 50px !important;\n292|  }\n293|}\n294|\n295|@media (min-width: 767px) {\n296|  .sidebar .menu-list .menu-content {\n297|    display: block;\n298|  }\n299|  #main {\n300|    width:calc(100% - 225px);\n301|    float: right;\n302|  }\n303|}\n304|\n305|@media (min-width: 992px) {\n306|  .modal-lg {\n307|      width: 980px;\n308|  }\n309|}\n310|\n311|.api-modal .modal-title .fa {\n312|  color: #93c54b;\n313|}\n314|\n315|.api-modal .modal-body .request-awaiting {\n316|  padding: 35px 10px;\n317|  color: #7F8177;\n318|  text-align: center;\n319|}\n320|\n321|.api-modal .modal-body .meta {\n322|  margin-bottom: 20px;\n323|}\n324|\n325|.api-modal .modal-body .meta .label {\n326|    vertical-align: middle;\n327|    font-size: 14px;\n328|    font-weight: normal;\n329|}\n330|\n331|.api-modal .modal-body .meta code {\n332|    vertical-align: middle;\n333|    padding: .2em .6em .3em;\n334|    font-size: 14px;\n335|}\n336|\n337|.api-modal .modal-content .toggle-view {\n338|  text-align: right;\n339|  float: right;\n340|}\n341|\n342|.api-modal .modal-content .response .well {\n343|  margin: 0;\n344|  max-height: 550px;\n345|}\n346|\n347|.highlight {\n348|    background-color: #f7f7f9\n349|}\n350|\n351|.checkbox label.control-label {\n352|    font-weight: bold\n353|}\n354|\n355|@media (min-width: 768px) {\n356|    .navbar-nav.navbar-right:last-child {\n357|        margin-right: 0 !important;\n358|    }\n359|}\n360|\n```"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:23:13.499723582Z"
+          }
+        },
+        {
+          "type": "ai.koog.prompt.message.Message.User",
+          "parts": [
+            {
+              "type": "text",
+              "text": "# Constraints\nIn the following tasks, do not extract meaning from comments within files\n\n# Task 1: Extract External Services\nList all ExternalTcpService that can be inferred from this code.\nIf the name of external service used cannot be determined, then do not include it.\nIf this code does not perform any registration of routes in an HTTP server, return an empty list for endpoints.\nThe start and end line must capture the entire syntactic chunk that infers the external service\n\n# Task 2: Extract Security Schemes\nList all the HttpSecurityScheme that are configured by this code.\nList all the HttpSecurityScheme that are configured by this code.\nThe start and end line must capture the entire syntactic configuring the scheme\n\n# Task 4: Extract Environment Variables\nList all EnvVars accessed by this code.\n--ANTHROPIC-CACHE--"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:23:13.499745415Z"
+          }
+        }
+      ],
+      "id": "",
+      "params": {
+        "temperature": 1.0,
+        "schema": {
+          "type": "ai.koog.prompt.params.LLMParams.Schema.JSON.Standard",
+          "name": "ExtractedSemanticOutput",
+          "schema": {
+            "$id": "ExtractedSemanticOutput",
+            "$defs": {
+              "io.kerno.agent.index.ExternalTcpService": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "lineStart": {
+                    "type": "integer",
+                    "description": "The first line of code communicating with this external service, ignoring comments"
+                  },
+                  "lineEnd": {
+                    "type": "integer",
+                    "description": "The last line of code communicating with this external service, ignoring comments"
+                  }
+                },
+                "required": [
+                  "name",
+                  "lineStart",
+                  "lineEnd"
+                ],
+                "additionalProperties": false
+              },
+              "io.kerno.agent.index.HttpSecurityScheme": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "http",
+                      "apiKey",
+                      "openIdConnect",
+                      "oauth2"
+                    ],
+                    "description": "The first line of code implying this security scheme, ignoring comments"
+                  },
+                  "lineStart": {
+                    "type": "integer",
+                    "description": "The first line of code implying this security scheme, ignoring comments"
+                  },
+                  "lineEnd": {
+                    "type": "integer",
+                    "description": "The last line of code implying this security scheme, ignoring comments"
+                  }
+                },
+                "required": [
+                  "type",
+                  "lineStart",
+                  "lineEnd"
+                ],
+                "additionalProperties": false
+              },
+              "io.kerno.agent.index.EnvVar": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "lineStart": {
+                    "type": "integer",
+                    "description": "The first line of code reading this environment variable, ignoring comments"
+                  },
+                  "lineEnd": {
+                    "type": "integer",
+                    "description": "The last line of code reading this environment variable, ignoring comments"
+                  }
+                },
+                "required": [
+                  "key",
+                  "lineStart",
+                  "lineEnd"
+                ],
+                "additionalProperties": false
+              },
+              "io.kerno.agent.index.ExtractedSemanticOutput": {
+                "type": "object",
+                "properties": {
+                  "externalServices": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/io.kerno.agent.index.ExternalTcpService"
+                    }
+                  },
+                  "securitySchemes": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/io.kerno.agent.index.HttpSecurityScheme"
+                    }
+                  },
+                  "envVars": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/io.kerno.agent.index.EnvVar"
+                    }
+                  }
+                },
+                "required": [
+                  "externalServices",
+                  "securitySchemes",
+                  "envVars"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "type": "object",
+            "properties": {
+              "externalServices": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/io.kerno.agent.index.ExternalTcpService"
+                }
+              },
+              "securitySchemes": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/io.kerno.agent.index.HttpSecurityScheme"
+                }
+              },
+              "envVars": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/io.kerno.agent.index.EnvVar"
+                }
+              }
+            },
+            "required": [
+              "externalServices",
+              "securitySchemes",
+              "envVars"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  }
+}

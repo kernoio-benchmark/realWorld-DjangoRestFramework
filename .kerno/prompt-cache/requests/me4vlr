@@ -1,0 +1,136 @@
+{
+  "response": [
+    {
+      "type": "ai.koog.prompt.message.Message.Assistant",
+      "parts": [
+        {
+          "type": "text",
+          "text": "{\"endpoints\": []}"
+        }
+      ],
+      "metaInfo": {
+        "timestamp": "2026-02-24T13:22:42.903041701Z",
+        "totalTokensCount": 6452,
+        "inputTokensCount": 5216,
+        "outputTokensCount": 1236
+      },
+      "finishReason": "stop"
+    }
+  ],
+  "request": {
+    "prompt": {
+      "messages": [
+        {
+          "type": "ai.koog.prompt.message.Message.System",
+          "parts": [
+            {
+              "text": "You are a precise code analyzer. Extract only what is explicitly present in the code or derivable from the file path.\nDo not speculate, infer, or guess about what might exist - only report what you can directly observe.\nWhen uncertain, return empty results rather than guessing.\n"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:27.990326241Z"
+          }
+        },
+        {
+          "type": "ai.koog.prompt.message.Message.User",
+          "parts": [
+            {
+              "type": "text",
+              "text": "# staticfiles/admin/css/widgets.css\nNote: the following text has been prefixed with line numbers and a | which is not part of the original content\n```css\n1|/* SELECTOR (FILTER INTERFACE) */\n2|\n3|.selector {\n4|    width: 800px;\n5|    float: left;\n6|    display: flex;\n7|}\n8|\n9|.selector select {\n10|    width: 380px;\n11|    height: 17.2em;\n12|    flex: 1 0 auto;\n13|}\n14|\n15|.selector-available, .selector-chosen {\n16|    width: 380px;\n17|    text-align: center;\n18|    margin-bottom: 5px;\n19|    display: flex;\n20|    flex-direction: column;\n21|}\n22|\n23|.selector-available h2, .selector-chosen h2 {\n24|    border: 1px solid var(--border-color);\n25|    border-radius: 4px 4px 0 0;\n26|}\n27|\n28|.selector-chosen .list-footer-display {\n29|    border: 1px solid var(--border-color);\n30|    border-top: none;\n31|    border-radius: 0 0 4px 4px;\n32|    margin: 0 0 10px;\n33|    padding: 8px;\n34|    text-align: center;\n35|    background: var(--primary);\n36|    color: var(--header-link-color);\n37|    cursor: pointer;\n38|}\n39|.selector-chosen .list-footer-display__clear {\n40|    color: var(--breadcrumbs-fg);\n41|}\n42|\n43|.selector-chosen h2 {\n44|    background: var(--primary);\n45|    color: var(--header-link-color);\n46|}\n47|\n48|.selector .selector-available h2 {\n49|    background: var(--darkened-bg);\n50|    color: var(--body-quiet-color);\n51|}\n52|\n53|.selector .selector-filter {\n54|    border: 1px solid var(--border-color);\n55|    border-width: 0 1px;\n56|    padding: 8px;\n57|    color: var(--body-quiet-color);\n58|    font-size: 0.625rem;\n59|    margin: 0;\n60|    text-align: left;\n61|}\n62|\n63|.selector .selector-filter label,\n64|.inline-group .aligned .selector .selector-filter label {\n65|    float: left;\n66|    margin: 7px 0 0;\n67|    width: 18px;\n68|    height: 18px;\n69|    padding: 0;\n70|    overflow: hidden;\n71|    line-height: 1;\n72|}\n73|\n74|.selector .selector-available input,\n75|.selector .selector-chosen input {\n76|    width: 320px;\n77|    margin-left: 8px;\n78|}\n79|\n80|.selector ul.selector-chooser {\n81|    align-self: center;\n82|    width: 22px;\n83|    background-color: var(--selected-bg);\n84|    border-radius: 10px;\n85|    margin: 0 5px;\n86|    padding: 0;\n87|    transform: translateY(-17px);\n88|}\n89|\n90|.selector-chooser li {\n91|    margin: 0;\n92|    padding: 3px;\n93|    list-style-type: none;\n94|}\n95|\n96|.selector select {\n97|    padding: 0 10px;\n98|    margin: 0 0 10px;\n99|    border-radius: 0 0 4px 4px;\n100|}\n101|.selector .selector-chosen--with-filtered select {\n102|    margin: 0;\n103|    border-radius: 0;\n104|    height: 14em;\n105|}\n106|\n107|.selector .selector-chosen:not(.selector-chosen--with-filtered) .list-footer-display {\n108|    display: none;\n109|}\n110|\n111|.selector-add, .selector-remove {\n112|    width: 16px;\n113|    height: 16px;\n114|    display: block;\n115|    text-indent: -3000px;\n116|    overflow: hidden;\n117|    cursor: default;\n118|    opacity: 0.55;\n119|}\n120|\n121|.active.selector-add, .active.selector-remove {\n122|    opacity: 1;\n123|}\n124|\n125|.active.selector-add:hover, .active.selector-remove:hover {\n126|    cursor: pointer;\n127|}\n128|\n129|.selector-add {\n130|    background: url(../img/selector-icons.svg) 0 -96px no-repeat;\n131|}\n132|\n133|.active.selector-add:focus, .active.selector-add:hover {\n134|    background-position: 0 -112px;\n135|}\n136|\n137|.selector-remove {\n138|    background: url(../img/selector-icons.svg) 0 -64px no-repeat;\n139|}\n140|\n141|.active.selector-remove:focus, .active.selector-remove:hover {\n142|    background-position: 0 -80px;\n143|}\n144|\n145|a.selector-chooseall, a.selector-clearall {\n146|    display: inline-block;\n147|    height: 16px;\n148|    text-align: left;\n149|    margin: 1px auto 3px;\n150|    overflow: hidden;\n151|    font-weight: bold;\n152|    line-height: 16px;\n153|    color: var(--body-quiet-color);\n154|    text-decoration: none;\n155|    opacity: 0.55;\n156|}\n157|\n158|a.active.selector-chooseall:focus, a.active.selector-clearall:focus,\n159|a.active.selector-chooseall:hover, a.active.selector-clearall:hover {\n160|    color: var(--link-fg);\n161|}\n162|\n163|a.active.selector-chooseall, a.active.selector-clearall {\n164|    opacity: 1;\n165|}\n166|\n167|a.active.selector-chooseall:hover, a.active.selector-clearall:hover {\n168|    cursor: pointer;\n169|}\n170|\n171|a.selector-chooseall {\n172|    padding: 0 18px 0 0;\n173|    background: url(../img/selector-icons.svg) right -160px no-repeat;\n174|    cursor: default;\n175|}\n176|\n177|a.active.selector-chooseall:focus, a.active.selector-chooseall:hover {\n178|    background-position: 100% -176px;\n179|}\n180|\n181|a.selector-clearall {\n182|    padding: 0 0 0 18px;\n183|    background: url(../img/selector-icons.svg) 0 -128px no-repeat;\n184|    cursor: default;\n185|}\n186|\n187|a.active.selector-clearall:focus, a.active.selector-clearall:hover {\n188|    background-position: 0 -144px;\n189|}\n190|\n191|/* STACKED SELECTORS */\n192|\n193|.stacked {\n194|    float: left;\n195|    width: 490px;\n196|    display: block;\n197|}\n198|\n199|.stacked select {\n200|    width: 480px;\n201|    height: 10.1em;\n202|}\n203|\n204|.stacked .selector-available, .stacked .selector-chosen {\n205|    width: 480px;\n206|}\n207|\n208|.stacked .selector-available {\n209|    margin-bottom: 0;\n210|}\n211|\n212|.stacked .selector-available input {\n213|    width: 422px;\n214|}\n215|\n216|.stacked ul.selector-chooser {\n217|    height: 22px;\n218|    width: 50px;\n219|    margin: 0 0 10px 40%;\n220|    background-color: #eee;\n221|    border-radius: 10px;\n222|    transform: none;\n223|}\n224|\n225|.stacked .selector-chooser li {\n226|    float: left;\n227|    padding: 3px 3px 3px 5px;\n228|}\n229|\n230|.stacked .selector-chooseall, .stacked .selector-clearall {\n231|    display: none;\n232|}\n233|\n234|.stacked .selector-add {\n235|    background: url(../img/selector-icons.svg) 0 -32px no-repeat;\n236|    cursor: default;\n237|}\n238|\n239|.stacked .active.selector-add {\n240|    background-position: 0 -32px;\n241|    cursor: pointer;\n242|}\n243|\n244|.stacked .active.selector-add:focus, .stacked .active.selector-add:hover {\n245|    background-position: 0 -48px;\n246|    cursor: pointer;\n247|}\n248|\n249|.stacked .selector-remove {\n250|    background: url(../img/selector-icons.svg) 0 0 no-repeat;\n251|    cursor: default;\n252|}\n253|\n254|.stacked .active.selector-remove {\n255|    background-position: 0 0px;\n256|    cursor: pointer;\n257|}\n258|\n259|.stacked .active.selector-remove:focus, .stacked .active.selector-remove:hover {\n260|    background-position: 0 -16px;\n261|    cursor: pointer;\n262|}\n263|\n264|.selector .help-icon {\n265|    background: url(../img/icon-unknown.svg) 0 0 no-repeat;\n266|    display: inline-block;\n267|    vertical-align: middle;\n268|    margin: -2px 0 0 2px;\n269|    width: 13px;\n270|    height: 13px;\n271|}\n272|\n273|.selector .selector-chosen .help-icon {\n274|    background: url(../img/icon-unknown-alt.svg) 0 0 no-repeat;\n275|}\n276|\n277|.selector .search-label-icon {\n278|    background: url(../img/search.svg) 0 0 no-repeat;\n279|    display: inline-block;\n280|    height: 1.125rem;\n281|    width: 1.125rem;\n282|}\n283|\n284|/* DATE AND TIME */\n285|\n286|p.datetime {\n287|    line-height: 20px;\n288|    margin: 0;\n289|    padding: 0;\n290|    color: var(--body-quiet-color);\n291|    font-weight: bold;\n292|}\n293|\n294|.datetime span {\n295|    white-space: nowrap;\n296|    font-weight: normal;\n297|    font-size: 0.6875rem;\n298|    color: var(--body-quiet-color);\n299|}\n300|\n301|.datetime input, .form-row .datetime input.vDateField, .form-row .datetime input.vTimeField {\n302|    margin-left: 5px;\n303|    margin-bottom: 4px;\n304|}\n305|\n306|table p.datetime {\n307|    font-size: 0.6875rem;\n308|    margin-left: 0;\n309|    padding-left: 0;\n310|}\n311|\n312|.datetimeshortcuts .clock-icon, .datetimeshortcuts .date-icon {\n313|    position: relative;\n314|    display: inline-block;\n315|    vertical-align: middle;\n316|    height: 16px;\n317|    width: 16px;\n318|    overflow: hidden;\n319|}\n320|\n321|.datetimeshortcuts .clock-icon {\n322|    background: url(../img/icon-clock.svg) 0 0 no-repeat;\n323|}\n324|\n325|.datetimeshortcuts a:focus .clock-icon,\n326|.datetimeshortcuts a:hover .clock-icon {\n327|    background-position: 0 -16px;\n328|}\n329|\n330|.datetimeshortcuts .date-icon {\n331|    background: url(../img/icon-calendar.svg) 0 0 no-repeat;\n332|    top: -1px;\n333|}\n334|\n335|.datetimeshortcuts a:focus .date-icon,\n336|.datetimeshortcuts a:hover .date-icon {\n337|    background-position: 0 -16px;\n338|}\n339|\n340|.timezonewarning {\n341|    font-size: 0.6875rem;\n342|    color: var(--body-quiet-color);\n343|}\n344|\n345|/* URL */\n346|\n347|p.url {\n348|    line-height: 20px;\n349|    margin: 0;\n350|    padding: 0;\n351|    color: var(--body-quiet-color);\n352|    font-size: 0.6875rem;\n353|    font-weight: bold;\n354|}\n355|\n356|.url a {\n357|    font-weight: normal;\n358|}\n359|\n360|/* FILE UPLOADS */\n361|\n362|p.file-upload {\n363|    line-height: 20px;\n364|    margin: 0;\n365|    padding: 0;\n366|    color: var(--body-quiet-color);\n367|    font-size: 0.6875rem;\n368|    font-weight: bold;\n369|}\n370|\n371|.file-upload a {\n372|    font-weight: normal;\n373|}\n374|\n375|.file-upload .deletelink {\n376|    margin-left: 5px;\n377|}\n378|\n379|span.clearable-file-input label {\n380|    color: var(--body-fg);\n381|    font-size: 0.6875rem;\n382|    display: inline;\n383|    float: none;\n384|}\n385|\n386|/* CALENDARS & CLOCKS */\n387|\n388|.calendarbox, .clockbox {\n389|    margin: 5px auto;\n390|    font-size: 0.75rem;\n391|    width: 19em;\n392|    text-align: center;\n393|    background: var(--body-bg);\n394|    color: var(--body-fg);\n395|    border: 1px solid var(--hairline-color);\n396|    border-radius: 4px;\n397|    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);\n398|    overflow: hidden;\n399|    position: relative;\n400|}\n401|\n402|.clockbox {\n403|    width: auto;\n404|}\n405|\n406|.calendar {\n407|    margin: 0;\n408|    padding: 0;\n409|}\n410|\n411|.calendar table {\n412|    margin: 0;\n413|    padding: 0;\n414|    border-collapse: collapse;\n415|    background: white;\n416|    width: 100%;\n417|}\n418|\n419|.calendar caption, .calendarbox h2 {\n420|    margin: 0;\n421|    text-align: center;\n422|    border-top: none;\n423|    font-weight: 700;\n424|    font-size: 0.75rem;\n425|    color: #333;\n426|    background: var(--accent);\n427|}\n428|\n429|.calendar th {\n430|    padding: 8px 5px;\n431|    background: var(--darkened-bg);\n432|    border-bottom: 1px solid var(--border-color);\n433|    font-weight: 400;\n434|    font-size: 0.75rem;\n435|    text-align: center;\n436|    color: var(--body-quiet-color);\n437|}\n438|\n439|.calendar td {\n440|    font-weight: 400;\n441|    font-size: 0.75rem;\n442|    text-align: center;\n443|    padding: 0;\n444|    border-top: 1px solid var(--hairline-color);\n445|    border-bottom: none;\n446|}\n447|\n448|.calendar td.selected a {\n449|    background: var(--primary);\n450|    color: var(--button-fg);\n451|}\n452|\n453|.calendar td.nonday {\n454|    background: var(--darkened-bg);\n455|}\n456|\n457|.calendar td.today a {\n458|    font-weight: 700;\n459|}\n460|\n461|.calendar td a, .timelist a {\n462|    display: block;\n463|    font-weight: 400;\n464|    padding: 6px;\n465|    text-decoration: none;\n466|    color: var(--body-quiet-color);\n467|}\n468|\n469|.calendar td a:focus, .timelist a:focus,\n470|.calendar td a:hover, .timelist a:hover {\n471|    background: var(--primary);\n472|    color: white;\n473|}\n474|\n475|.calendar td a:active, .timelist a:active {\n476|    background: var(--header-bg);\n477|    color: white;\n478|}\n479|\n480|.calendarnav {\n481|    font-size: 0.625rem;\n482|    text-align: center;\n483|    color: #ccc;\n484|    margin: 0;\n485|    padding: 1px 3px;\n486|}\n487|\n488|.calendarnav a:link, #calendarnav a:visited,\n489|#calendarnav a:focus, #calendarnav a:hover {\n490|    color: var(--body-quiet-color);\n491|}\n492|\n493|.calendar-shortcuts {\n494|    background: var(--body-bg);\n495|    color: var(--body-quiet-color);\n496|    font-size: 0.6875rem;\n497|    line-height: 0.6875rem;\n498|    border-top: 1px solid var(--hairline-color);\n499|    padding: 8px 0;\n500|}\n501|\n502|.calendarbox .calendarnav-previous, .calendarbox .calendarnav-next {\n503|    display: block;\n504|    position: absolute;\n505|    top: 8px;\n506|    width: 15px;\n507|    height: 15px;\n508|    text-indent: -9999px;\n509|    padding: 0;\n510|}\n511|\n512|.calendarnav-previous {\n513|    left: 10px;\n514|    background: url(../img/calendar-icons.svg) 0 0 no-repeat;\n515|}\n516|\n517|.calendarbox .calendarnav-previous:focus,\n518|.calendarbox .calendarnav-previous:hover {\n519|    background-position: 0 -15px;\n520|}\n521|\n522|.calendarnav-next {\n523|    right: 10px;\n524|    background: url(../img/calendar-icons.svg) 0 -30px no-repeat;\n525|}\n526|\n527|.calendarbox .calendarnav-next:focus,\n528|.calendarbox .calendarnav-next:hover {\n529|    background-position: 0 -45px;\n530|}\n531|\n532|.calendar-cancel {\n533|    margin: 0;\n534|    padding: 4px 0;\n535|    font-size: 0.75rem;\n536|    background: #eee;\n537|    border-top: 1px solid var(--border-color);\n538|    color: var(--body-fg);\n539|}\n540|\n541|.calendar-cancel:focus, .calendar-cancel:hover {\n542|    background: #ddd;\n543|}\n544|\n545|.calendar-cancel a {\n546|    color: black;\n547|    display: block;\n548|}\n549|\n550|ul.timelist, .timelist li {\n551|    list-style-type: none;\n552|    margin: 0;\n553|    padding: 0;\n554|}\n555|\n556|.timelist a {\n557|    padding: 2px;\n558|}\n559|\n560|/* EDIT INLINE */\n561|\n562|.inline-deletelink {\n563|    float: right;\n564|    text-indent: -9999px;\n565|    background: url(../img/inline-delete.svg) 0 0 no-repeat;\n566|    width: 16px;\n567|    height: 16px;\n568|    border: 0px none;\n569|}\n570|\n571|.inline-deletelink:focus, .inline-deletelink:hover {\n572|    cursor: pointer;\n573|}\n574|\n575|/* RELATED WIDGET WRAPPER */\n576|.related-widget-wrapper {\n577|    float: left;       /* display properly in form rows with multiple fields */\n578|    overflow: hidden;  /* clear floated contents */\n579|}\n580|\n581|.related-widget-wrapper-link {\n582|    opacity: 0.3;\n583|}\n584|\n585|.related-widget-wrapper-link:link {\n586|    opacity: .8;\n587|}\n588|\n589|.related-widget-wrapper-link:link:focus,\n590|.related-widget-wrapper-link:link:hover {\n591|    opacity: 1;\n592|}\n593|\n594|select + .related-widget-wrapper-link,\n595|.related-widget-wrapper-link + .related-widget-wrapper-link {\n596|    margin-left: 7px;\n597|}\n598|\n599|/* GIS MAPS */\n600|.dj_map {\n601|    width: 600px;\n602|    height: 400px;\n603|}\n604|\n```"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:27.990680789Z"
+          }
+        },
+        {
+          "type": "ai.koog.prompt.message.Message.User",
+          "parts": [
+            {
+              "type": "text",
+              "text": "# Constraints\nIn the following tasks, do not extract meaning from comments within files\n\n# Task 1: Identify Code Type\nFirst, identify if the attached file is code. If it is not code, return empty lists for all fields.\n\n# Task 2: Extract Endpoints\nIf this is code, identify (if any at all) blocks of code that directly register routes in this application's HTTP server.\nOnly extract endpoints where you can determine the concrete HTTP method and path - do not guess or speculate about what paths might exist.\nDo not extract code that merely creates a server or groups routes without binding a specific path to a handler.\nThese routes must be valid RFC HTTP verbs (GET, POST, PUT, DELETE, PATCH).\nParameterised URL path segments must be expressed in the {id} format. For example, /users/:id/config should be /users/{id}/config, and /users/<userId> should be /users/{userId}.\nIf you cannot confidently determine the path, return an empty list for endpoints.\nThe start and end line must capture the entire syntactic chunk registering the endpoint.\nThis includes the handler code for the endpoint if the line that registers it is immediately followed\nby a function/method/lambda that is the entrypoint for that endpoint when it's called\n\n--ANTHROPIC-CACHE--"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:27.990720161Z"
+          }
+        }
+      ],
+      "id": "",
+      "params": {
+        "temperature": 1.0,
+        "schema": {
+          "type": "ai.koog.prompt.params.LLMParams.Schema.JSON.Standard",
+          "name": "ExtractedEndpoints",
+          "schema": {
+            "$id": "ExtractedEndpoints",
+            "$defs": {
+              "io.kerno.agent.index.EndpointMetadata": {
+                "type": "object",
+                "properties": {
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "GET",
+                      "POST",
+                      "PUT",
+                      "DELETE",
+                      "PATCH"
+                    ]
+                  },
+                  "path": {
+                    "type": "string",
+                    "description": "A valid RFC URL path e.g. / or /api/some/end/point"
+                  },
+                  "startLine": {
+                    "type": "integer",
+                    "description": "The first line of code registering this route, ignoring comments"
+                  },
+                  "endLine": {
+                    "type": "integer",
+                    "description": "The last line of code registering this route, ignoring comments"
+                  }
+                },
+                "required": [
+                  "method",
+                  "path",
+                  "startLine",
+                  "endLine"
+                ],
+                "additionalProperties": false
+              },
+              "io.kerno.agent.index.ExtractedEndpoints": {
+                "type": "object",
+                "properties": {
+                  "endpoints": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/io.kerno.agent.index.EndpointMetadata"
+                    }
+                  }
+                },
+                "required": [
+                  "endpoints"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "type": "object",
+            "properties": {
+              "endpoints": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/io.kerno.agent.index.EndpointMetadata"
+                }
+              }
+            },
+            "required": [
+              "endpoints"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  }
+}

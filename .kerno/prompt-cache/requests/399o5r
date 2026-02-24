@@ -1,0 +1,136 @@
+{
+  "response": [
+    {
+      "type": "ai.koog.prompt.message.Message.Assistant",
+      "parts": [
+        {
+          "type": "text",
+          "text": "{\"endpoints\": []}"
+        }
+      ],
+      "metaInfo": {
+        "timestamp": "2026-02-24T13:22:52.954174538Z",
+        "totalTokensCount": 2826,
+        "inputTokensCount": 1142,
+        "outputTokensCount": 1684
+      },
+      "finishReason": "stop"
+    }
+  ],
+  "request": {
+    "prompt": {
+      "messages": [
+        {
+          "type": "ai.koog.prompt.message.Message.System",
+          "parts": [
+            {
+              "text": "You are a precise code analyzer. Extract only what is explicitly present in the code or derivable from the file path.\nDo not speculate, infer, or guess about what might exist - only report what you can directly observe.\nWhen uncertain, return empty results rather than guessing.\n"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:31.775056167Z"
+          }
+        },
+        {
+          "type": "ai.koog.prompt.message.Message.User",
+          "parts": [
+            {
+              "type": "text",
+              "text": "# comments/tests.py\nNote: the following text has been prefixed with line numbers and a | which is not part of the original content\n```py\n1|from django.contrib.auth import get_user_model\n2|from rest_framework.test import APITestCase\n3|from rest_framework import status\n4|from rest_framework_simplejwt.tokens import  AccessToken\n5|\n6|from articles.models import Article\n7|from comments.models import Comment\n8|\n9|\n10|User = get_user_model()\n11|\n12|\n13|class CommentViewTestCase(APITestCase):\n14|    def setUp(self):\n15|        self.user = User.objects.create_user(\n16|            username='testuser', password='testpassword', email='test@email.email')\n17|        \n18|        self.access_token = str(AccessToken.for_user(self.user))\n19|        \n20|        self.client.credentials(\n21|            HTTP_AUTHORIZATION='Token ' + self.access_token\n22|        )\n23|        \n24|        self.new_article_data = {\n25|            'author': self.user, \n26|            'title' :'Old Title', \n27|            'summary' : 'Old summary',\n28|            'content' : 'Old content',\n29|            'slug' : 'test-slug'\n30|        }\n31|        self.article = Article.objects.create(\n32|            **self.new_article_data)\n33|        \n34|\n35|    def test_get_comments_list(self):\n36|        url = f'/api/articles/{self.article.slug}/comments'\n37|        response = self.client.get(url)\n38|        self.assertEqual(response.status_code, status.HTTP_200_OK)      \n39|        \n40|    def test_create_comment(self):\n41|        url = f'/api/articles/{self.article.slug}/comments'\n42|        data = {'comment': {'body': 'This is a test comment'}}\n43|        response = self.client.post(url, data, format='json')\n44|        self.assertEqual(response.status_code, status.HTTP_200_OK)\n45|        \n46|        \n47|class DeleteCommentViewTestCase(APITestCase):\n48|    def setUp(self):\n49|        self.user = User.objects.create_user(\n50|            username='testuser', password='testpassword', email='email@email.email'\n51|            )\n52|        self.article = Article.objects.create(\n53|            title='Test Article', summary='test-summary', content='test-content', author=self.user\n54|            )\n55|        self.comment = Comment.objects.create(\n56|            article=self.article, author=self.user, content='Test comment')\n57|\n58|    def test_delete_comment(self):\n59|        url = f'/api/articles/{self.article.slug}/comments/{self.comment.id}'\n60|        response = self.client.delete(url)\n61|        self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)\n```"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:31.775159145Z"
+          }
+        },
+        {
+          "type": "ai.koog.prompt.message.Message.User",
+          "parts": [
+            {
+              "type": "text",
+              "text": "# Constraints\nIn the following tasks, do not extract meaning from comments within files\n\n# Task 1: Identify Code Type\nFirst, identify if the attached file is code. If it is not code, return empty lists for all fields.\n\n# Task 2: Extract Endpoints\nIf this is code, identify (if any at all) blocks of code that directly register routes in this application's HTTP server.\nOnly extract endpoints where you can determine the concrete HTTP method and path - do not guess or speculate about what paths might exist.\nDo not extract code that merely creates a server or groups routes without binding a specific path to a handler.\nThese routes must be valid RFC HTTP verbs (GET, POST, PUT, DELETE, PATCH).\nParameterised URL path segments must be expressed in the {id} format. For example, /users/:id/config should be /users/{id}/config, and /users/<userId> should be /users/{userId}.\nIf you cannot confidently determine the path, return an empty list for endpoints.\nThe start and end line must capture the entire syntactic chunk registering the endpoint.\nThis includes the handler code for the endpoint if the line that registers it is immediately followed\nby a function/method/lambda that is the entrypoint for that endpoint when it's called\n\n--ANTHROPIC-CACHE--"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:31.77518787Z"
+          }
+        }
+      ],
+      "id": "",
+      "params": {
+        "temperature": 1.0,
+        "schema": {
+          "type": "ai.koog.prompt.params.LLMParams.Schema.JSON.Standard",
+          "name": "ExtractedEndpoints",
+          "schema": {
+            "$id": "ExtractedEndpoints",
+            "$defs": {
+              "io.kerno.agent.index.EndpointMetadata": {
+                "type": "object",
+                "properties": {
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "GET",
+                      "POST",
+                      "PUT",
+                      "DELETE",
+                      "PATCH"
+                    ]
+                  },
+                  "path": {
+                    "type": "string",
+                    "description": "A valid RFC URL path e.g. / or /api/some/end/point"
+                  },
+                  "startLine": {
+                    "type": "integer",
+                    "description": "The first line of code registering this route, ignoring comments"
+                  },
+                  "endLine": {
+                    "type": "integer",
+                    "description": "The last line of code registering this route, ignoring comments"
+                  }
+                },
+                "required": [
+                  "method",
+                  "path",
+                  "startLine",
+                  "endLine"
+                ],
+                "additionalProperties": false
+              },
+              "io.kerno.agent.index.ExtractedEndpoints": {
+                "type": "object",
+                "properties": {
+                  "endpoints": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/io.kerno.agent.index.EndpointMetadata"
+                    }
+                  }
+                },
+                "required": [
+                  "endpoints"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "type": "object",
+            "properties": {
+              "endpoints": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/io.kerno.agent.index.EndpointMetadata"
+                }
+              }
+            },
+            "required": [
+              "endpoints"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  }
+}

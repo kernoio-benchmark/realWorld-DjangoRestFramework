@@ -1,0 +1,203 @@
+{
+  "response": [
+    {
+      "type": "ai.koog.prompt.message.Message.Assistant",
+      "parts": [
+        {
+          "type": "text",
+          "text": "{\"securitySchemes\":[],\"envVars\":[],\"externalServices\":[]}"
+        }
+      ],
+      "metaInfo": {
+        "timestamp": "2026-02-24T13:23:10.727006219Z",
+        "totalTokensCount": 3751,
+        "inputTokensCount": 1993,
+        "outputTokensCount": 1758
+      },
+      "finishReason": "stop"
+    }
+  ],
+  "request": {
+    "prompt": {
+      "messages": [
+        {
+          "type": "ai.koog.prompt.message.Message.System",
+          "parts": [
+            {
+              "text": "You are a precise code analyzer. Extract only what is explicitly present in the code or derivable from the file path.\nDo not speculate, infer, or guess about what might exist - only report what you can directly observe.\nWhen uncertain, return empty results rather than guessing.\n"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:55.772461241Z"
+          }
+        },
+        {
+          "type": "ai.koog.prompt.message.Message.User",
+          "parts": [
+            {
+              "type": "text",
+              "text": "# accounts/tests.py\nNote: the following text has been prefixed with line numbers and a | which is not part of the original content\n```py\n1|from django.contrib.auth import get_user_model\n2|from rest_framework.test import APITestCase\n3|from django.urls import reverse \n4|from rest_framework import status\n5|from rest_framework_simplejwt.tokens import  AccessToken\n6|\n7|# from accounts.models import User\n8|User = get_user_model()\n9|\n10|\n11|class AccountRegistrationTestCase(APITestCase):\n12|    def test_account_registration(self):\n13|        url = '/api/users'\n14|        user_data = {\n15|            'user': {\n16|                'email': 'test@example.com',\n17|                'password': 'testpassword',\n18|                'username': 'testuser',\n19|            }\n20|        }\n21|\n22|        response = self.client.post(url, user_data, format='json')\n23|\n24|        self.assertEqual(response.status_code, status.HTTP_201_CREATED)\n25|        \n26|    def test_account_registration_invalid_data(self):\n27|        url = '/api/users'\n28|        invalid_user_data = {\n29|            'user': { }\n30|        }\n31|\n32|        response = self.client.post(url, invalid_user_data, format='json')\n33|\n34|        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)\n35|   \n36|    \n37|class AccountLoginTestCase(APITestCase):\n38|    def setUp(self):\n39|        self.email = 'test@example.com'\n40|        self.username = 'testuser'\n41|        self.password = 'testpassword'\n42|        self.user = User.objects.create_user(\n43|            email=self.email,\n44|            username=self.username,\n45|            password=self.password\n46|        )\n47|        self.url = '/api/users/login'\n48|        \n49|    def tearDown(self):\n50|        self.user.delete\n51|\n52|    def test_account_login(self):\n53|        user_data = {\n54|            'user': {\n55|                'email': self.email,\n56|                'password': self.password,\n57|            }\n58|        }\n59|\n60|        response = self.client.post(self.url, user_data, format='json')\n61|\n62|        self.assertEqual(response.status_code, status.HTTP_202_ACCEPTED)\n63|        \n64|    def test_account_login_invalid_data(self):\n65|        invalid_user_data = {\n66|            'user': { }\n67|        }\n68|\n69|        response = self.client.post(self.url, invalid_user_data, format='json')\n70|\n71|        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)\n72|    \n73|    \n74|        \n75|class UserViewTestCase(APITestCase):\n76|    def setUp(self):\n77|        self.email = 'test@example.com'\n78|        self.username = 'testuser'\n79|        self.password = 'testpassword'\n80|        self.user = User.objects.create_user(\n81|            email=self.email,\n82|            username=self.username,\n83|            password=self.password\n84|        )\n85|        self.access_token = str(AccessToken.for_user(self.user))\n86|        self.client.credentials(\n87|            HTTP_AUTHORIZATION='Token ' + self.access_token\n88|        )\n89|        self.url = reverse('user-account')\n90|        \n91|\n92|    def test_user_view_get(self):\n93|        \n94|        response = self.client.get(self.url)\n95|        self.assertEqual(response.status_code, status.HTTP_200_OK)  \n96|        \n97|        \n98|    def test_user_view_put(self):\n99|        updated_email = 'updated@example.com'\n100|        updated_bio = 'Updated bio'\n101|        updated_image = 'http://example.com/updated-image.jpg'\n102|        user_data = {\n103|            'user': {\n104|                'email': updated_email,\n105|                'bio': updated_bio,\n106|                'image': updated_image,\n107|            }\n108|        }\n109|\n110|        response = self.client.put(self.url, user_data, format='json')\n111|\n112|        self.assertEqual(response.status_code, status.HTTP_200_OK)  \n113|        \n114|        \n115|class ProfileDetailViewTestCase(APITestCase):\n116|    def setUp(self):\n117|        self.user = User.objects.create_user(\n118|            email='test@example.com',\n119|            username='testuser',\n120|            password='testpassword'\n121|        )\n122|        self.access_token = str(AccessToken.for_user(self.user))\n123|        self.client.credentials(\n124|            HTTP_AUTHORIZATION='Token ' + self.access_token\n125|        )\n126|        self.url = f'/api/profiles/{self.user.username}'\n127|\n128|    def test_profile_detail_view_get(self):\n129|\n130|        response = self.client.get(self.url)\n131|\n132|        self.assertEqual(response.status_code, status.HTTP_200_OK) \n133|        \n134|    \n135|    def test_profile_detail_view_follow(self):\n136|        second_user = User.objects.create_user(\n137|            email='test2@gmail.com',\n138|            username='test2user',\n139|            password='password'\n140|        )\n141|        follow_url = f'/api/profiles/{second_user.username}/follow'\n142|\n143|        response = self.client.post(follow_url)\n144|\n145|        self.assertEqual(response.status_code, status.HTTP_200_OK)\n146|\n147|    def test_profile_detail_view_unfollow(self):\n148|        second_user = User.objects.create_user(\n149|            email='test2@gmail.com',\n150|            username='test2user',\n151|            password='password'\n152|        )\n153|        second_user.followers.add(self.user)\n154|        unfollow_url = f'/api/profiles/{second_user.username}/follow'\n155|\n156|        response = self.client.delete(unfollow_url)\n157|\n158|        self.assertEqual(response.status_code, status.HTTP_200_OK)\n159|        \n```"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:55.772568903Z"
+          }
+        },
+        {
+          "type": "ai.koog.prompt.message.Message.User",
+          "parts": [
+            {
+              "type": "text",
+              "text": "# Constraints\nIn the following tasks, do not extract meaning from comments within files\n\n# Task 1: Extract External Services\nList all ExternalTcpService that can be inferred from this code.\nIf the name of external service used cannot be determined, then do not include it.\nIf this code does not perform any registration of routes in an HTTP server, return an empty list for endpoints.\nThe start and end line must capture the entire syntactic chunk that infers the external service\n\n# Task 2: Extract Security Schemes\nList all the HttpSecurityScheme that are configured by this code.\nList all the HttpSecurityScheme that are configured by this code.\nThe start and end line must capture the entire syntactic configuring the scheme\n\n# Task 4: Extract Environment Variables\nList all EnvVars accessed by this code.\n--ANTHROPIC-CACHE--"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:55.77259238Z"
+          }
+        }
+      ],
+      "id": "",
+      "params": {
+        "temperature": 1.0,
+        "schema": {
+          "type": "ai.koog.prompt.params.LLMParams.Schema.JSON.Standard",
+          "name": "ExtractedSemanticOutput",
+          "schema": {
+            "$id": "ExtractedSemanticOutput",
+            "$defs": {
+              "io.kerno.agent.index.ExternalTcpService": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "lineStart": {
+                    "type": "integer",
+                    "description": "The first line of code communicating with this external service, ignoring comments"
+                  },
+                  "lineEnd": {
+                    "type": "integer",
+                    "description": "The last line of code communicating with this external service, ignoring comments"
+                  }
+                },
+                "required": [
+                  "name",
+                  "lineStart",
+                  "lineEnd"
+                ],
+                "additionalProperties": false
+              },
+              "io.kerno.agent.index.HttpSecurityScheme": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "http",
+                      "apiKey",
+                      "openIdConnect",
+                      "oauth2"
+                    ],
+                    "description": "The first line of code implying this security scheme, ignoring comments"
+                  },
+                  "lineStart": {
+                    "type": "integer",
+                    "description": "The first line of code implying this security scheme, ignoring comments"
+                  },
+                  "lineEnd": {
+                    "type": "integer",
+                    "description": "The last line of code implying this security scheme, ignoring comments"
+                  }
+                },
+                "required": [
+                  "type",
+                  "lineStart",
+                  "lineEnd"
+                ],
+                "additionalProperties": false
+              },
+              "io.kerno.agent.index.EnvVar": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "lineStart": {
+                    "type": "integer",
+                    "description": "The first line of code reading this environment variable, ignoring comments"
+                  },
+                  "lineEnd": {
+                    "type": "integer",
+                    "description": "The last line of code reading this environment variable, ignoring comments"
+                  }
+                },
+                "required": [
+                  "key",
+                  "lineStart",
+                  "lineEnd"
+                ],
+                "additionalProperties": false
+              },
+              "io.kerno.agent.index.ExtractedSemanticOutput": {
+                "type": "object",
+                "properties": {
+                  "externalServices": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/io.kerno.agent.index.ExternalTcpService"
+                    }
+                  },
+                  "securitySchemes": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/io.kerno.agent.index.HttpSecurityScheme"
+                    }
+                  },
+                  "envVars": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/io.kerno.agent.index.EnvVar"
+                    }
+                  }
+                },
+                "required": [
+                  "externalServices",
+                  "securitySchemes",
+                  "envVars"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "type": "object",
+            "properties": {
+              "externalServices": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/io.kerno.agent.index.ExternalTcpService"
+                }
+              },
+              "securitySchemes": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/io.kerno.agent.index.HttpSecurityScheme"
+                }
+              },
+              "envVars": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/io.kerno.agent.index.EnvVar"
+                }
+              }
+            },
+            "required": [
+              "externalServices",
+              "securitySchemes",
+              "envVars"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  }
+}

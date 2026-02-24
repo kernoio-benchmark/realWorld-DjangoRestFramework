@@ -1,0 +1,203 @@
+{
+  "response": [
+    {
+      "type": "ai.koog.prompt.message.Message.Assistant",
+      "parts": [
+        {
+          "type": "text",
+          "text": "{\"externalServices\":[],\"securitySchemes\":[],\"envVars\":[]}"
+        }
+      ],
+      "metaInfo": {
+        "timestamp": "2026-02-24T13:23:08.868281316Z",
+        "totalTokensCount": 3796,
+        "inputTokensCount": 1272,
+        "outputTokensCount": 2524
+      },
+      "finishReason": "stop"
+    }
+  ],
+  "request": {
+    "prompt": {
+      "messages": [
+        {
+          "type": "ai.koog.prompt.message.Message.System",
+          "parts": [
+            {
+              "text": "You are a precise code analyzer. Extract only what is explicitly present in the code or derivable from the file path.\nDo not speculate, infer, or guess about what might exist - only report what you can directly observe.\nWhen uncertain, return empty results rather than guessing.\n"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:46.697829782Z"
+          }
+        },
+        {
+          "type": "ai.koog.prompt.message.Message.User",
+          "parts": [
+            {
+              "type": "text",
+              "text": "# articles/models.py\nNote: the following text has been prefixed with line numbers and a | which is not part of the original content\n```py\n1|import markdown\n2|from django.db import models\n3|from django.conf import settings\n4|from taggit.managers import TaggableManager\n5|from django.contrib.auth import get_user_model \n6|from django.contrib.auth.models import AnonymousUser\n7|from django.utils.text import slugify\n8|from django.urls import reverse\n9|\n10|\n11|User = get_user_model()\n12|\n13|class ArticleQuerySet(models.QuerySet):\n14|    def with_favorites(self, user: AnonymousUser | User) -> models.QuerySet:\n15|\n16|        return self.annotate(\n17|            num_favorites=models.Count(\"favorites\"),\n18|            # true if user is authenticated \n19|            is_favorite=models.Exists(\n20|                get_user_model().objects.filter(\n21|                    pk=user.id, favorites=models.OuterRef(\"pk\")\n22|                ),\n23|            )\n24|            if user.is_authenticated\n25|            else models.Value(False, output_field=models.BooleanField()),\n26|        )\n27|\n28|\n29|ArticleManager = models.Manager.from_queryset(ArticleQuerySet)\n30|\n31|class Article(models.Model):\n32|    author =  models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)\n33|    title = models.CharField(max_length=150, unique=True)\n34|    summary = models.TextField(blank=True)\n35|    content = models.TextField(blank=True)\n36|    \n37|    created = models.DateTimeField(auto_now_add=True)\n38|    updated = models.DateTimeField(auto_now_add=True)\n39|    \n40|    tags = TaggableManager(blank=True)\n41|    favorites = models.ManyToManyField(\n42|        settings.AUTH_USER_MODEL, blank=True, related_name=\"favorites\"\n43|    )\n44|    slug = models.SlugField(unique=True, max_length=255)\n45|\n46|    \n47|    objects = ArticleManager()\n48|    \n49|    # @property\n50|    # def slug(self) -> str:\n51|    #     return slugify(self.title)\n52|    def save(self, *args, **kwargs):\n53|        self.slug = slugify(self.title)\n54|        super().save(*args, **kwargs)\n55|        \n56|    def get_absolute_url(self) -> str:\n57|        return reverse(\n58|            \"article_detail\",\n59|            kwargs={\n60|                \"article_id\": self.id,\n61|                \"slug\": self.slug,\n62|            }\n63|        )\n64|        \n65|    def as_markdown(self) -> str:\n66|        return markdown.markdown(self.content, safe_mode=\"escape\", extensions=[\"extra\"])\n```"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:46.697894787Z"
+          }
+        },
+        {
+          "type": "ai.koog.prompt.message.Message.User",
+          "parts": [
+            {
+              "type": "text",
+              "text": "# Constraints\nIn the following tasks, do not extract meaning from comments within files\n\n# Task 1: Extract External Services\nList all ExternalTcpService that can be inferred from this code.\nIf the name of external service used cannot be determined, then do not include it.\nIf this code does not perform any registration of routes in an HTTP server, return an empty list for endpoints.\nThe start and end line must capture the entire syntactic chunk that infers the external service\n\n# Task 2: Extract Security Schemes\nList all the HttpSecurityScheme that are configured by this code.\nList all the HttpSecurityScheme that are configured by this code.\nThe start and end line must capture the entire syntactic configuring the scheme\n\n# Task 4: Extract Environment Variables\nList all EnvVars accessed by this code.\n--ANTHROPIC-CACHE--"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:46.697917132Z"
+          }
+        }
+      ],
+      "id": "",
+      "params": {
+        "temperature": 1.0,
+        "schema": {
+          "type": "ai.koog.prompt.params.LLMParams.Schema.JSON.Standard",
+          "name": "ExtractedSemanticOutput",
+          "schema": {
+            "$id": "ExtractedSemanticOutput",
+            "$defs": {
+              "io.kerno.agent.index.ExternalTcpService": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "lineStart": {
+                    "type": "integer",
+                    "description": "The first line of code communicating with this external service, ignoring comments"
+                  },
+                  "lineEnd": {
+                    "type": "integer",
+                    "description": "The last line of code communicating with this external service, ignoring comments"
+                  }
+                },
+                "required": [
+                  "name",
+                  "lineStart",
+                  "lineEnd"
+                ],
+                "additionalProperties": false
+              },
+              "io.kerno.agent.index.HttpSecurityScheme": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "http",
+                      "apiKey",
+                      "openIdConnect",
+                      "oauth2"
+                    ],
+                    "description": "The first line of code implying this security scheme, ignoring comments"
+                  },
+                  "lineStart": {
+                    "type": "integer",
+                    "description": "The first line of code implying this security scheme, ignoring comments"
+                  },
+                  "lineEnd": {
+                    "type": "integer",
+                    "description": "The last line of code implying this security scheme, ignoring comments"
+                  }
+                },
+                "required": [
+                  "type",
+                  "lineStart",
+                  "lineEnd"
+                ],
+                "additionalProperties": false
+              },
+              "io.kerno.agent.index.EnvVar": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "lineStart": {
+                    "type": "integer",
+                    "description": "The first line of code reading this environment variable, ignoring comments"
+                  },
+                  "lineEnd": {
+                    "type": "integer",
+                    "description": "The last line of code reading this environment variable, ignoring comments"
+                  }
+                },
+                "required": [
+                  "key",
+                  "lineStart",
+                  "lineEnd"
+                ],
+                "additionalProperties": false
+              },
+              "io.kerno.agent.index.ExtractedSemanticOutput": {
+                "type": "object",
+                "properties": {
+                  "externalServices": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/io.kerno.agent.index.ExternalTcpService"
+                    }
+                  },
+                  "securitySchemes": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/io.kerno.agent.index.HttpSecurityScheme"
+                    }
+                  },
+                  "envVars": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/io.kerno.agent.index.EnvVar"
+                    }
+                  }
+                },
+                "required": [
+                  "externalServices",
+                  "securitySchemes",
+                  "envVars"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "type": "object",
+            "properties": {
+              "externalServices": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/io.kerno.agent.index.ExternalTcpService"
+                }
+              },
+              "securitySchemes": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/io.kerno.agent.index.HttpSecurityScheme"
+                }
+              },
+              "envVars": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/io.kerno.agent.index.EnvVar"
+                }
+              }
+            },
+            "required": [
+              "externalServices",
+              "securitySchemes",
+              "envVars"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  }
+}

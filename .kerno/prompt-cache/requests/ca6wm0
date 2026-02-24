@@ -1,0 +1,124 @@
+{
+  "response": [
+    {
+      "type": "ai.koog.prompt.message.Message.Assistant",
+      "parts": [
+        {
+          "type": "text",
+          "text": "{\"paths\": []}"
+        }
+      ],
+      "metaInfo": {
+        "timestamp": "2026-02-24T13:22:42.233587272Z",
+        "totalTokensCount": 1349,
+        "inputTokensCount": 753,
+        "outputTokensCount": 596
+      },
+      "finishReason": "stop"
+    }
+  ],
+  "request": {
+    "prompt": {
+      "messages": [
+        {
+          "type": "ai.koog.prompt.message.Message.System",
+          "parts": [
+            {
+              "text": "You are a precise code analyzer. Extract only what is explicitly present in the code or derivable from the file path.\nDo not speculate, infer, or guess about what might exist - only report what you can directly observe.\nWhen uncertain, return empty results rather than guessing.\n"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:36.487578377Z"
+          }
+        },
+        {
+          "type": "ai.koog.prompt.message.Message.User",
+          "parts": [
+            {
+              "type": "text",
+              "text": "# accounts/serializers.py\nNote: the following text has been prefixed with line numbers and a | which is not part of the original content\n```py\n1|from rest_framework import serializers \n2|from accounts.models import User \n3|\n4|\n5|class UserSerializer(serializers.ModelSerializer):\n6|    \n7|    class Meta:\n8|        model = User\n9|        fields = ('username', 'email', 'password', 'bio', 'image')\n10|        extra_kwargs = {'password': {'write_only': True}}\n11|        \n12|    def create(self, validated_data):\n13|        password = validated_data.pop('password')\n14|        user = User(\n15|            **validated_data\n16|        )\n17|        user.set_password(password)\n18|        user.save()\n19|        return user\n20|        \n21|    def update(self, instance, validated_data):\n22|        for key, value in validated_data.items():\n23|            if key == 'password':\n24|                instance.set_password(value)\n25|            else:\n26|                setattr(instance, key, value)\n27|        instance.save()\n28|        return instance   \n29|    \n30|\n31|\n32|class ProfileSerializer(serializers.ModelSerializer):\n33|    following = serializers.SerializerMethodField()\n34|    \n35|    class Meta:\n36|        model = User \n37|        fields = ('username', 'bio', 'image', 'following')\n38|    \n39|    def get_following(self, obj):\n40|        user = self.context.get('request').user\n41|        if user.is_authenticated:\n42|            return obj.followers.filter(pk=user.id).exists()\n43|        return False\n```"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:36.48767175Z"
+          }
+        },
+        {
+          "type": "ai.koog.prompt.message.Message.User",
+          "parts": [
+            {
+              "type": "text",
+              "text": "# Constraints\nIn the following tasks, do not extract meaning from comments within files\n\n# Task 1: Identify Code Type\nFirst, identify if the attached file is code. If it is not code, return empty lists for all fields.\n\n# Task 2: Extract Base URL Path\nIf this is code, identify (if any at all) blocks of code that define a base url that this application uses in its own HTTP servers.\nParameterised URL path segments must be expressed in the {id} format. For example, /users/:id/config should be /users/{id}/config, and /users/<userId> should be /users/{userId}.\nThe start and end line must capture the entire syntactic chunk defining the base url\n\n--ANTHROPIC-CACHE--"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:36.487695112Z"
+          }
+        }
+      ],
+      "id": "",
+      "params": {
+        "temperature": 1.0,
+        "schema": {
+          "type": "ai.koog.prompt.params.LLMParams.Schema.JSON.Standard",
+          "name": "ExtractedBasePaths",
+          "schema": {
+            "$id": "ExtractedBasePaths",
+            "$defs": {
+              "io.kerno.agent.index.BaseURLPath": {
+                "type": "object",
+                "properties": {
+                  "baseUrlPath": {
+                    "type": "string"
+                  },
+                  "lineStart": {
+                    "type": "integer",
+                    "description": "The first line of code implying this base path, ignoring comments"
+                  },
+                  "lineEnd": {
+                    "type": "integer",
+                    "description": "The last line of code implying this base path, ignoring comments"
+                  }
+                },
+                "required": [
+                  "baseUrlPath",
+                  "lineStart",
+                  "lineEnd"
+                ],
+                "additionalProperties": false
+              },
+              "io.kerno.agent.index.ExtractedBasePaths": {
+                "type": "object",
+                "properties": {
+                  "paths": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/io.kerno.agent.index.BaseURLPath"
+                    }
+                  }
+                },
+                "required": [
+                  "paths"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "type": "object",
+            "properties": {
+              "paths": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/io.kerno.agent.index.BaseURLPath"
+                }
+              }
+            },
+            "required": [
+              "paths"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  }
+}

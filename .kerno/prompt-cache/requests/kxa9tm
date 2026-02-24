@@ -1,0 +1,203 @@
+{
+  "response": [
+    {
+      "type": "ai.koog.prompt.message.Message.Assistant",
+      "parts": [
+        {
+          "type": "text",
+          "text": "{\"securitySchemes\":[],\"envVars\":[],\"externalServices\":[]}"
+        }
+      ],
+      "metaInfo": {
+        "timestamp": "2026-02-24T13:23:00.099538459Z",
+        "totalTokensCount": 3203,
+        "inputTokensCount": 1766,
+        "outputTokensCount": 1437
+      },
+      "finishReason": "stop"
+    }
+  ],
+  "request": {
+    "prompt": {
+      "messages": [
+        {
+          "type": "ai.koog.prompt.message.Message.System",
+          "parts": [
+            {
+              "text": "You are a precise code analyzer. Extract only what is explicitly present in the code or derivable from the file path.\nDo not speculate, infer, or guess about what might exist - only report what you can directly observe.\nWhen uncertain, return empty results rather than guessing.\n"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:46.888114186Z"
+          }
+        },
+        {
+          "type": "ai.koog.prompt.message.Message.User",
+          "parts": [
+            {
+              "type": "text",
+              "text": "# staticfiles/admin/css/nav_sidebar.css\nNote: the following text has been prefixed with line numbers and a | which is not part of the original content\n```css\n1|.sticky {\n2|    position: sticky;\n3|    top: 0;\n4|    max-height: 100vh;\n5|}\n6|\n7|.toggle-nav-sidebar {\n8|    z-index: 20;\n9|    left: 0;\n10|    display: flex;\n11|    align-items: center;\n12|    justify-content: center;\n13|    flex: 0 0 23px;\n14|    width: 23px;\n15|    border: 0;\n16|    border-right: 1px solid var(--hairline-color);\n17|    background-color: var(--body-bg);\n18|    cursor: pointer;\n19|    font-size: 1.25rem;\n20|    color: var(--link-fg);\n21|    padding: 0;\n22|}\n23|\n24|[dir=\"rtl\"] .toggle-nav-sidebar {\n25|    border-left: 1px solid var(--hairline-color);\n26|    border-right: 0;\n27|}\n28|\n29|.toggle-nav-sidebar:hover,\n30|.toggle-nav-sidebar:focus {\n31|    background-color: var(--darkened-bg);\n32|}\n33|\n34|#nav-sidebar {\n35|    z-index: 15;\n36|    flex: 0 0 275px;\n37|    left: -276px;\n38|    margin-left: -276px;\n39|    border-top: 1px solid transparent;\n40|    border-right: 1px solid var(--hairline-color);\n41|    background-color: var(--body-bg);\n42|    overflow: auto;\n43|}\n44|\n45|[dir=\"rtl\"] #nav-sidebar {\n46|    border-left: 1px solid var(--hairline-color);\n47|    border-right: 0;\n48|    left: 0;\n49|    margin-left: 0;\n50|    right: -276px;\n51|    margin-right: -276px;\n52|}\n53|\n54|.toggle-nav-sidebar::before {\n55|    content: '\\00BB';\n56|}\n57|\n58|.main.shifted .toggle-nav-sidebar::before {\n59|    content: '\\00AB';\n60|}\n61|\n62|.main > #nav-sidebar {\n63|    visibility: hidden;\n64|}\n65|\n66|.main.shifted > #nav-sidebar {\n67|    margin-left: 0;\n68|    visibility: visible;\n69|}\n70|\n71|[dir=\"rtl\"] .main.shifted > #nav-sidebar {\n72|    margin-right: 0;\n73|}\n74|\n75|#nav-sidebar .module th {\n76|    width: 100%;\n77|    overflow-wrap: anywhere;\n78|}\n79|\n80|#nav-sidebar .module th,\n81|#nav-sidebar .module caption {\n82|    padding-left: 16px;\n83|}\n84|\n85|#nav-sidebar .module td {\n86|    white-space: nowrap;\n87|}\n88|\n89|[dir=\"rtl\"] #nav-sidebar .module th,\n90|[dir=\"rtl\"] #nav-sidebar .module caption {\n91|    padding-left: 8px;\n92|    padding-right: 16px;\n93|}\n94|\n95|#nav-sidebar .current-app .section:link,\n96|#nav-sidebar .current-app .section:visited {\n97|    color: var(--header-color);\n98|    font-weight: bold;\n99|}\n100|\n101|#nav-sidebar .current-model {\n102|    background: var(--selected-row);\n103|}\n104|\n105|.main > #nav-sidebar + .content {\n106|    max-width: calc(100% - 23px);\n107|}\n108|\n109|.main.shifted > #nav-sidebar + .content {\n110|    max-width: calc(100% - 299px);\n111|}\n112|\n113|@media (max-width: 767px) {\n114|    #nav-sidebar, #toggle-nav-sidebar {\n115|        display: none;\n116|    }\n117|\n118|    .main > #nav-sidebar + .content,\n119|    .main.shifted > #nav-sidebar + .content {\n120|        max-width: 100%;\n121|    }\n122|}\n123|\n124|#nav-filter {\n125|    width: 100%;\n126|    box-sizing: border-box;\n127|    padding: 2px 5px;\n128|    margin: 5px 0;\n129|    border: 1px solid var(--border-color);\n130|    background-color: var(--darkened-bg);\n131|    color: var(--body-fg);\n132|}\n133|\n134|#nav-filter:focus {\n135|    border-color: var(--body-quiet-color);\n136|}\n137|\n138|#nav-filter.no-results {\n139|    background: var(--message-error-bg);\n140|}\n141|\n142|#nav-sidebar table {\n143|    width: 100%;\n144|}\n145|\n```"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:46.88818987Z"
+          }
+        },
+        {
+          "type": "ai.koog.prompt.message.Message.User",
+          "parts": [
+            {
+              "type": "text",
+              "text": "# Constraints\nIn the following tasks, do not extract meaning from comments within files\n\n# Task 1: Extract External Services\nList all ExternalTcpService that can be inferred from this code.\nIf the name of external service used cannot be determined, then do not include it.\nIf this code does not perform any registration of routes in an HTTP server, return an empty list for endpoints.\nThe start and end line must capture the entire syntactic chunk that infers the external service\n\n# Task 2: Extract Security Schemes\nList all the HttpSecurityScheme that are configured by this code.\nList all the HttpSecurityScheme that are configured by this code.\nThe start and end line must capture the entire syntactic configuring the scheme\n\n# Task 4: Extract Environment Variables\nList all EnvVars accessed by this code.\n--ANTHROPIC-CACHE--"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:46.888207112Z"
+          }
+        }
+      ],
+      "id": "",
+      "params": {
+        "temperature": 1.0,
+        "schema": {
+          "type": "ai.koog.prompt.params.LLMParams.Schema.JSON.Standard",
+          "name": "ExtractedSemanticOutput",
+          "schema": {
+            "$id": "ExtractedSemanticOutput",
+            "$defs": {
+              "io.kerno.agent.index.ExternalTcpService": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "lineStart": {
+                    "type": "integer",
+                    "description": "The first line of code communicating with this external service, ignoring comments"
+                  },
+                  "lineEnd": {
+                    "type": "integer",
+                    "description": "The last line of code communicating with this external service, ignoring comments"
+                  }
+                },
+                "required": [
+                  "name",
+                  "lineStart",
+                  "lineEnd"
+                ],
+                "additionalProperties": false
+              },
+              "io.kerno.agent.index.HttpSecurityScheme": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "http",
+                      "apiKey",
+                      "openIdConnect",
+                      "oauth2"
+                    ],
+                    "description": "The first line of code implying this security scheme, ignoring comments"
+                  },
+                  "lineStart": {
+                    "type": "integer",
+                    "description": "The first line of code implying this security scheme, ignoring comments"
+                  },
+                  "lineEnd": {
+                    "type": "integer",
+                    "description": "The last line of code implying this security scheme, ignoring comments"
+                  }
+                },
+                "required": [
+                  "type",
+                  "lineStart",
+                  "lineEnd"
+                ],
+                "additionalProperties": false
+              },
+              "io.kerno.agent.index.EnvVar": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "lineStart": {
+                    "type": "integer",
+                    "description": "The first line of code reading this environment variable, ignoring comments"
+                  },
+                  "lineEnd": {
+                    "type": "integer",
+                    "description": "The last line of code reading this environment variable, ignoring comments"
+                  }
+                },
+                "required": [
+                  "key",
+                  "lineStart",
+                  "lineEnd"
+                ],
+                "additionalProperties": false
+              },
+              "io.kerno.agent.index.ExtractedSemanticOutput": {
+                "type": "object",
+                "properties": {
+                  "externalServices": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/io.kerno.agent.index.ExternalTcpService"
+                    }
+                  },
+                  "securitySchemes": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/io.kerno.agent.index.HttpSecurityScheme"
+                    }
+                  },
+                  "envVars": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/io.kerno.agent.index.EnvVar"
+                    }
+                  }
+                },
+                "required": [
+                  "externalServices",
+                  "securitySchemes",
+                  "envVars"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "type": "object",
+            "properties": {
+              "externalServices": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/io.kerno.agent.index.ExternalTcpService"
+                }
+              },
+              "securitySchemes": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/io.kerno.agent.index.HttpSecurityScheme"
+                }
+              },
+              "envVars": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/io.kerno.agent.index.EnvVar"
+                }
+              }
+            },
+            "required": [
+              "externalServices",
+              "securitySchemes",
+              "envVars"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  }
+}

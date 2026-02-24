@@ -1,0 +1,203 @@
+{
+  "response": [
+    {
+      "type": "ai.koog.prompt.message.Message.Assistant",
+      "parts": [
+        {
+          "type": "text",
+          "text": "{\"externalServices\":[],\"securitySchemes\":[],\"envVars\":[]}"
+        }
+      ],
+      "metaInfo": {
+        "timestamp": "2026-02-24T13:23:05.245587497Z",
+        "totalTokensCount": 2939,
+        "inputTokensCount": 1372,
+        "outputTokensCount": 1567
+      },
+      "finishReason": "stop"
+    }
+  ],
+  "request": {
+    "prompt": {
+      "messages": [
+        {
+          "type": "ai.koog.prompt.message.Message.System",
+          "parts": [
+            {
+              "text": "You are a precise code analyzer. Extract only what is explicitly present in the code or derivable from the file path.\nDo not speculate, infer, or guess about what might exist - only report what you can directly observe.\nWhen uncertain, return empty results rather than guessing.\n"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:51.376149081Z"
+          }
+        },
+        {
+          "type": "ai.koog.prompt.message.Message.User",
+          "parts": [
+            {
+              "type": "text",
+              "text": "# comments/views.py\nNote: the following text has been prefixed with line numbers and a | which is not part of the original content\n```py\n1|from rest_framework import generics , status\n2|from rest_framework.decorators import action\n3|from rest_framework.permissions import IsAuthenticated, IsAuthenticatedOrReadOnly\n4|from rest_framework.response import Response \n5|\n6|from comments.models import Comment\n7|from comments.serializers import CommentSerializer\n8|from articles.models import Article\n9|\n10|\n11|class CommentView(generics.ListCreateAPIView):\n12|    queryset = Comment.objects.all()\n13|    serializer_class = CommentSerializer \n14|    permission_classes=[IsAuthenticated,]\n15|    \n16|    def get_permissions(self):\n17|        if self.request.method == 'GET':\n18|            return [IsAuthenticatedOrReadOnly()]\n19|        return super().get_permissions()\n20|\n21|    \n22|    def post(self, request, slug, *args, **kwargs):\n23|        try:\n24|            \n25|            article = Article.objects.get(slug=slug)\n26|            comment_data = request.data.get('comment')\n27|            \n28|            serializer_context = self.get_serializer_context()\n29|            serializer_context['article'] = article\n30|            \n31|            serializer = self.get_serializer(data=comment_data, context=serializer_context)\n32|            serializer.is_valid(raise_exception=True)\n33|            self.perform_create(serializer)\n34|        \n35|            return Response({ \"comment\": serializer.data } ,status=status.HTTP_200_OK)\n36|            \n37|        except Exception:\n38|            return Response({\"errors\": {\n39|                \"body\": [\n40|                    \"Bad Request\"\n41|                ]\n42|            }}, status=status.HTTP_404_NOT_FOUND)\n43|            \n44|        \n45|    \n46|    def list(self, request, slug, *args, **kwargs):\n47|        try:\n48|        \n49|            article = Article.objects.get(slug=slug)\n50|            comments = Comment.objects.filter(article=article).order_by('-created')\n51|            \n52|            serializer = self.get_serializer(comments, many=True)\n53|            \n54|            response = {\n55|                'comments' : serializer.data, \n56|            }\n57|            \n58|            return Response(response)\n59|            \n60|        except Exception:\n61|            return Response({\"errors\": {\n62|                \"body\": [\n63|                    \"Bad Request\"\n64|                ]\n65|            }}, status=status.HTTP_404_NOT_FOUND)\n66|            \n67|        \n68|        \n69|    \n70|\n71|class DeleteCommentView(generics.DestroyAPIView):\n72|    \n73|    def destroy(self, request, slug, id, *args, **kwargs):\n74|        try:\n75|            \n76|            Article.objects.get(slug=slug)\n77|            comment = Comment.objects.get(id=id)\n78|            self.perform_destroy(comment)\n79|            return Response(status=status.HTTP_204_NO_CONTENT)\n80|            \n81|        except Exception:\n82|            return Response({\"errors\": {\n83|                    \"body\": [\n84|                        \"Bad Request\"\n85|                    ]\n86|                }}, status=status.HTTP_404_NOT_FOUND)   \n87|            \n88|\n```"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:51.37622729Z"
+          }
+        },
+        {
+          "type": "ai.koog.prompt.message.Message.User",
+          "parts": [
+            {
+              "type": "text",
+              "text": "# Constraints\nIn the following tasks, do not extract meaning from comments within files\n\n# Task 1: Extract External Services\nList all ExternalTcpService that can be inferred from this code.\nIf the name of external service used cannot be determined, then do not include it.\nIf this code does not perform any registration of routes in an HTTP server, return an empty list for endpoints.\nThe start and end line must capture the entire syntactic chunk that infers the external service\n\n# Task 2: Extract Security Schemes\nList all the HttpSecurityScheme that are configured by this code.\nList all the HttpSecurityScheme that are configured by this code.\nThe start and end line must capture the entire syntactic configuring the scheme\n\n# Task 4: Extract Environment Variables\nList all EnvVars accessed by this code.\n--ANTHROPIC-CACHE--"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:51.376249083Z"
+          }
+        }
+      ],
+      "id": "",
+      "params": {
+        "temperature": 1.0,
+        "schema": {
+          "type": "ai.koog.prompt.params.LLMParams.Schema.JSON.Standard",
+          "name": "ExtractedSemanticOutput",
+          "schema": {
+            "$id": "ExtractedSemanticOutput",
+            "$defs": {
+              "io.kerno.agent.index.ExternalTcpService": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "lineStart": {
+                    "type": "integer",
+                    "description": "The first line of code communicating with this external service, ignoring comments"
+                  },
+                  "lineEnd": {
+                    "type": "integer",
+                    "description": "The last line of code communicating with this external service, ignoring comments"
+                  }
+                },
+                "required": [
+                  "name",
+                  "lineStart",
+                  "lineEnd"
+                ],
+                "additionalProperties": false
+              },
+              "io.kerno.agent.index.HttpSecurityScheme": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "http",
+                      "apiKey",
+                      "openIdConnect",
+                      "oauth2"
+                    ],
+                    "description": "The first line of code implying this security scheme, ignoring comments"
+                  },
+                  "lineStart": {
+                    "type": "integer",
+                    "description": "The first line of code implying this security scheme, ignoring comments"
+                  },
+                  "lineEnd": {
+                    "type": "integer",
+                    "description": "The last line of code implying this security scheme, ignoring comments"
+                  }
+                },
+                "required": [
+                  "type",
+                  "lineStart",
+                  "lineEnd"
+                ],
+                "additionalProperties": false
+              },
+              "io.kerno.agent.index.EnvVar": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "lineStart": {
+                    "type": "integer",
+                    "description": "The first line of code reading this environment variable, ignoring comments"
+                  },
+                  "lineEnd": {
+                    "type": "integer",
+                    "description": "The last line of code reading this environment variable, ignoring comments"
+                  }
+                },
+                "required": [
+                  "key",
+                  "lineStart",
+                  "lineEnd"
+                ],
+                "additionalProperties": false
+              },
+              "io.kerno.agent.index.ExtractedSemanticOutput": {
+                "type": "object",
+                "properties": {
+                  "externalServices": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/io.kerno.agent.index.ExternalTcpService"
+                    }
+                  },
+                  "securitySchemes": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/io.kerno.agent.index.HttpSecurityScheme"
+                    }
+                  },
+                  "envVars": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/io.kerno.agent.index.EnvVar"
+                    }
+                  }
+                },
+                "required": [
+                  "externalServices",
+                  "securitySchemes",
+                  "envVars"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "type": "object",
+            "properties": {
+              "externalServices": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/io.kerno.agent.index.ExternalTcpService"
+                }
+              },
+              "securitySchemes": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/io.kerno.agent.index.HttpSecurityScheme"
+                }
+              },
+              "envVars": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/io.kerno.agent.index.EnvVar"
+                }
+              }
+            },
+            "required": [
+              "externalServices",
+              "securitySchemes",
+              "envVars"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  }
+}

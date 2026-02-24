@@ -1,0 +1,136 @@
+{
+  "response": [
+    {
+      "type": "ai.koog.prompt.message.Message.Assistant",
+      "parts": [
+        {
+          "type": "text",
+          "text": "{\"endpoints\":[]}"
+        }
+      ],
+      "metaInfo": {
+        "timestamp": "2026-02-24T13:22:43.477673264Z",
+        "totalTokensCount": 2206,
+        "inputTokensCount": 1355,
+        "outputTokensCount": 851
+      },
+      "finishReason": "stop"
+    }
+  ],
+  "request": {
+    "prompt": {
+      "messages": [
+        {
+          "type": "ai.koog.prompt.message.Message.System",
+          "parts": [
+            {
+              "text": "You are a precise code analyzer. Extract only what is explicitly present in the code or derivable from the file path.\nDo not speculate, infer, or guess about what might exist - only report what you can directly observe.\nWhen uncertain, return empty results rather than guessing.\n"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:31.51039827Z"
+          }
+        },
+        {
+          "type": "ai.koog.prompt.message.Message.User",
+          "parts": [
+            {
+              "type": "text",
+              "text": "# articles/serializers.py\nNote: the following text has been prefixed with line numbers and a | which is not part of the original content\n```py\n1|from rest_framework import serializers\n2|from django.contrib.auth import get_user_model\n3|from django.contrib.auth import get_user_model\n4|from taggit.models import Tag\n5|from taggit.serializers import (TagListSerializerField,\n6|                                TaggitSerializer)\n7|\n8|from articles.models import Article\n9|\n10|\n11|User = get_user_model()\n12|\n13|class AuthorSerializer(serializers.ModelSerializer):\n14|    following = serializers.SerializerMethodField()\n15|    \n16|    class Meta:\n17|        model = User\n18|        fields = ('username', 'bio', 'image', 'following')\n19|        \n20|    def get_following(self, obj):\n21|        user = self.context.get('request').user\n22|        if user.is_authenticated:\n23|            return obj.followers.filter(pk=user.id).exists()\n24|        return False\n25|\n26|    \n27|class ArticleSerializer(TaggitSerializer, serializers.ModelSerializer):\n28|    slug = serializers.SlugField(required=False)\n29|    description = serializers.CharField(source='summary')\n30|    body = serializers.CharField(source='content')\n31|    tagList = TagListSerializerField(source='tags', required=False)\n32|    createdAt = serializers.DateTimeField(source='created',format='%Y-%m-%dT%H:%M:%S.%fZ', required=False)\n33|    updatedAt = serializers.DateTimeField(source='updated',format='%Y-%m-%dT%H:%M:%S.%fZ', required=False)\n34|    favorited = serializers.SerializerMethodField()\n35|    favoritesCount = serializers.SerializerMethodField()\n36|    author = serializers.SerializerMethodField(read_only=True)\n37|    \n38|    class Meta:\n39|        model = Article\n40|        fields = ['slug', 'title', 'description', 'body', 'tagList', 'createdAt',\n41|                  'updatedAt', 'favorited', 'favoritesCount', 'author']\n42|        read_only_fields = ['slug', 'createdAt', 'updatedAt', 'author']\n43|    \n44|    def get_author(self, obj):\n45|        request = self.context.get('request') \n46|        # serializer = AuthorSerializer(request.user, context={'request': request})\n47|        serializer = AuthorSerializer(obj.author, context={'request': request})\n48|        return serializer.data\n49|    \n50|    def get_favorited(self, instance):\n51|        request = self.context.get('request')\n52|        if request and request.user.is_authenticated:\n53|            return instance.favorites.filter(pk=request.user.pk).exists()\n54|        return False\n55|    \n56|    def get_favoritesCount(self, instance):\n57|        return instance.favorites.count()\n58|       \n59|    def create(self, validated_data):\n60|        tags = validated_data.pop('tags')\n61|        article = Article(\n62|            author=self.context['request'].user,\n63|            **validated_data\n64|        )\n65|        article.save()\n66|        article.tags.add(*tags)\n67|        return article\n68|    \n69|    def update(self, instance, validated_data):\n70|        tags = validated_data.pop('tags')\n71|        for key, value in validated_data.items():\n72|            setattr(instance, key, value)\n73|        instance.save()\n74|        \n75|        instance.tags.clear()\n76|        instance.tags.add(*tags)\n77|        \n78|        return instance\n79|    \n80|    \n81|class TagSerializer(serializers.Serializer):\n82|    tags = serializers.ListField(\n83|        child=serializers.CharField()\n84|    )\n85|        \n```"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:31.510500642Z"
+          }
+        },
+        {
+          "type": "ai.koog.prompt.message.Message.User",
+          "parts": [
+            {
+              "type": "text",
+              "text": "# Constraints\nIn the following tasks, do not extract meaning from comments within files\n\n# Task 1: Identify Code Type\nFirst, identify if the attached file is code. If it is not code, return empty lists for all fields.\n\n# Task 2: Extract Endpoints\nIf this is code, identify (if any at all) blocks of code that directly register routes in this application's HTTP server.\nOnly extract endpoints where you can determine the concrete HTTP method and path - do not guess or speculate about what paths might exist.\nDo not extract code that merely creates a server or groups routes without binding a specific path to a handler.\nThese routes must be valid RFC HTTP verbs (GET, POST, PUT, DELETE, PATCH).\nParameterised URL path segments must be expressed in the {id} format. For example, /users/:id/config should be /users/{id}/config, and /users/<userId> should be /users/{userId}.\nIf you cannot confidently determine the path, return an empty list for endpoints.\nThe start and end line must capture the entire syntactic chunk registering the endpoint.\nThis includes the handler code for the endpoint if the line that registers it is immediately followed\nby a function/method/lambda that is the entrypoint for that endpoint when it's called\n\n--ANTHROPIC-CACHE--"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:31.510531858Z"
+          }
+        }
+      ],
+      "id": "",
+      "params": {
+        "temperature": 1.0,
+        "schema": {
+          "type": "ai.koog.prompt.params.LLMParams.Schema.JSON.Standard",
+          "name": "ExtractedEndpoints",
+          "schema": {
+            "$id": "ExtractedEndpoints",
+            "$defs": {
+              "io.kerno.agent.index.EndpointMetadata": {
+                "type": "object",
+                "properties": {
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "GET",
+                      "POST",
+                      "PUT",
+                      "DELETE",
+                      "PATCH"
+                    ]
+                  },
+                  "path": {
+                    "type": "string",
+                    "description": "A valid RFC URL path e.g. / or /api/some/end/point"
+                  },
+                  "startLine": {
+                    "type": "integer",
+                    "description": "The first line of code registering this route, ignoring comments"
+                  },
+                  "endLine": {
+                    "type": "integer",
+                    "description": "The last line of code registering this route, ignoring comments"
+                  }
+                },
+                "required": [
+                  "method",
+                  "path",
+                  "startLine",
+                  "endLine"
+                ],
+                "additionalProperties": false
+              },
+              "io.kerno.agent.index.ExtractedEndpoints": {
+                "type": "object",
+                "properties": {
+                  "endpoints": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/io.kerno.agent.index.EndpointMetadata"
+                    }
+                  }
+                },
+                "required": [
+                  "endpoints"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "type": "object",
+            "properties": {
+              "endpoints": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/io.kerno.agent.index.EndpointMetadata"
+                }
+              }
+            },
+            "required": [
+              "endpoints"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  }
+}

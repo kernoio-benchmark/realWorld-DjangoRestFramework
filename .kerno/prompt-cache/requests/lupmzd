@@ -1,0 +1,136 @@
+{
+  "response": [
+    {
+      "type": "ai.koog.prompt.message.Message.Assistant",
+      "parts": [
+        {
+          "type": "text",
+          "text": "{\"endpoints\":[{\"startLine\":46,\"endLine\":88,\"method\":\"POST\",\"path\":\"/articles/{id}/favorite/\"},{\"startLine\":46,\"endLine\":88,\"method\":\"DELETE\",\"path\":\"/articles/{id}/favorite/\"},{\"startLine\":89,\"endLine\":111,\"method\":\"GET\",\"path\":\"/articles/feed/\"}]}"
+        }
+      ],
+      "metaInfo": {
+        "timestamp": "2026-02-24T13:23:23.555530808Z",
+        "totalTokensCount": 7557,
+        "inputTokensCount": 2156,
+        "outputTokensCount": 5401
+      },
+      "finishReason": "stop"
+    }
+  ],
+  "request": {
+    "prompt": {
+      "messages": [
+        {
+          "type": "ai.koog.prompt.message.Message.System",
+          "parts": [
+            {
+              "text": "You are a precise code analyzer. Extract only what is explicitly present in the code or derivable from the file path.\nDo not speculate, infer, or guess about what might exist - only report what you can directly observe.\nWhen uncertain, return empty results rather than guessing.\n"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:28.691567833Z"
+          }
+        },
+        {
+          "type": "ai.koog.prompt.message.Message.User",
+          "parts": [
+            {
+              "type": "text",
+              "text": "# articles/views.py\nNote: the following text has been prefixed with line numbers and a | which is not part of the original content\n```py\n1|from rest_framework import viewsets , status, mixins, generics\n2|from rest_framework.decorators import action\n3|from rest_framework.permissions import IsAuthenticated, IsAuthenticatedOrReadOnly\n4|from rest_framework.response import Response \n5|from taggit.models import Tag\n6|\n7|from accounts.models import User\n8|from articles.models import Article\n9|from articles.serializers import ArticleSerializer, TagSerializer\n10|from articles.filters import ArticleFilter\n11|\n12|\n13|class ArticleView(viewsets.ModelViewSet):\n14|    queryset = Article.objects.all()\n15|    serializer_class = ArticleSerializer \n16|    permission_classes=[IsAuthenticated]\n17|    lookup_field='slug'\n18|    filterset_class = ArticleFilter\n19|    http_method_names = ['get', 'post', 'put', 'delete']\n20|    \n21|    def get_permissions(self):\n22|        if self.action == 'retrieve' or self.action == 'list':\n23|            return [IsAuthenticatedOrReadOnly()]\n24|\n25|        return super().get_permissions()\n26|    \n27|    \n28|    def create(self, request, *args, **kwargs):\n29|        try:\n30|            article_data = request.data.get('article')\n31|            serializer = self.get_serializer(data=article_data)\n32|            serializer.is_valid(raise_exception=True)\n33|            self.perform_create(serializer)\n34|            headers = self.get_success_headers(serializer.data)\n35|            return Response({\"article\":serializer.data}, status=status.HTTP_201_CREATED)\n36|        \n37|        except Exception:\n38|            return Response({\"errors\": {\n39|                \"body\": [\n40|                    \"Bad Request\"\n41|                ]\n42|            }}, status=status.HTTP_404_NOT_FOUND)   \n43|            \n44|    \n45|            \n46|    @action(detail=True, methods=['post', 'delete'])\n47|    def favorite(self, request, slug, *args, **kwargs):\n48|        if request.method == 'POST':\n49|            try:\n50|                article = Article.objects.get(slug=slug)\n51|                \n52|                \n53|                if article.favorites.filter(id=request.user.id).exists():\n54|                    return Response({\"errors\": {\n55|                        \"body\": [\n56|                            \"Already Favourited Article\"\n57|                        ]\n58|                    }})\n59|                    \n60|                article.favorites.add(request.user)\n61|                serializer = self.get_serializer(article)\n62|                return Response({\"article\": serializer.data})\n63|                   \n64|            except Exception:\n65|                return Response({\"errors\": {\n66|                    \"body\": [\n67|                        \"Bad Request\"\n68|                    ]\n69|                }}, status=status.HTTP_404_NOT_FOUND)   \n70|        else:\n71|            try:\n72|                \n73|                article = Article.objects.get(slug=slug)\n74|                if article.favorites.get(id=request.user.id):\n75|                    article.favorites.remove(request.user.id)\n76|                    serializer = self.get_serializer(article)\n77|                    return Response({ \"article\": serializer.data })\n78|                \n79|                else:\n80|                    raise Exception\n81|            \n82|            except Exception:\n83|                return Response({\"errors\": {\n84|                    \"body\": [\n85|                        \"Bad Request\"\n86|                    ]\n87|                }}, status=status.HTTP_404_NOT_FOUND)  \n88|            \n89|    @action(detail=False)\n90|    def feed(self, request, *args, **kwargs):\n91|        try:\n92|            followed_authors = User.objects.filter(followers=request.user)\n93|            queryset = self.get_queryset()\n94|            articles = queryset.filter(\n95|                author__in=followed_authors).order_by('-created')\n96|            queryset = self.filter_queryset(articles)\n97|            \n98|            serializer = self.get_serializer(queryset, many=True)\n99|            response = {\n100|                'comments': serializer.data,\n101|                'articleCount': len(serializer.data)\n102|            }\n103|            return Response(response)\n104|               \n105|        except Exception:\n106|            return Response({\"errors\": {\n107|                \"body\": [\n108|                    \"Bad Request\"\n109|                ]\n110|            }}, status=status.HTTP_404_NOT_FOUND)         \n111|        \n112|    def retrieve(self, request, slug, *args, **kwargs):\n113|        try:\n114|            queryset = self.get_queryset()\n115|            article = queryset.get(slug=slug)\n116|            serializer = self.get_serializer(article)\n117|            \n118|            return Response({\"article\": serializer.data})\n119|            \n120|        except Exception:\n121|            return Response({\"errors\": {\n122|                \"body\": [\n123|                    \"Bad Request\"\n124|                ]\n125|            }}, status=status.HTTP_404_NOT_FOUND)     \n126|    \n127|    def update(self, request, slug, *args, **kwargs):\n128|        \n129|        try:\n130|            queryset = self.get_queryset()\n131|            article = queryset.get(slug=slug)\n132|            \n133|            if request.user != article.author:\n134|                return Response({\"errors\": {\n135|                    \"body\": [\n136|                        \"UnAuthorized Action\"\n137|                    ]\n138|                }}, status=status.HTTP_401_UNAUTHORIZED)\n139|                \n140|            request_data = request.data.get('article')\n141|            serializer = self.get_serializer(article, data=request_data)\n142|            serializer.is_valid(raise_exception=True)\n143|            self.perform_update(serializer)\n144|            \n145|            return Response({\"article\": serializer.data})\n146|        \n147|        except Exception:\n148|            return Response({\"errors\": {\n149|                \"body\": [\n150|                    \"Bad Request\"\n151|                ]\n152|            }}, status=status.HTTP_404_NOT_FOUND) \n153|    \n154|    def destroy(self, request, slug, *args, **kwargs):\n155|        try:\n156|            queryset = self.get_queryset()\n157|            article = queryset.get(slug=slug)\n158|        \n159|            if request.user != article.author:\n160|                return Response({\"errors\": {\n161|                    \"body\": [\n162|                        \"UnAuthorized Action\"\n163|                    ]\n164|                }}, status=status.HTTP_401_UNAUTHORIZED)\n165|                \n166|            article.delete()\n167|            return Response(status=status.HTTP_200_OK)\n168|          \n169|        except Exception:\n170|            return Response({\"errors\": {\n171|                \"body\": [\n172|                    \"Bad Request\"\n173|                ]\n174|            }}, status=status.HTTP_404_NOT_FOUND)          \n175|\n176|            \n177|class TagView(viewsets.GenericViewSet, mixins.ListModelMixin):\n178|    queryset = Tag.objects.all()\n179|    serializer_class = TagSerializer\n180|    http_method_names=['get',]\n181|    \n182|\n183|    def list(self, request, *args, **kwargs):\n184|        try:\n185|            queryset = self.get_queryset()\n186|            tags = [element.name for element in queryset]\n187|            serializer = self.get_serializer({ 'tags': tags })\n188|            return Response(serializer.data)\n189|            \n190|        except Exception:\n191|            return Response({\"errors\": {\n192|                \"body\": [\n193|                    \"Bad Request\"\n194|                ]\n195|            }}, status=status.HTTP_404_NOT_FOUND)\n```"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:28.691732755Z"
+          }
+        },
+        {
+          "type": "ai.koog.prompt.message.Message.User",
+          "parts": [
+            {
+              "type": "text",
+              "text": "# Constraints\nIn the following tasks, do not extract meaning from comments within files\n\n# Task 1: Identify Code Type\nFirst, identify if the attached file is code. If it is not code, return empty lists for all fields.\n\n# Task 2: Extract Endpoints\nIf this is code, identify (if any at all) blocks of code that directly register routes in this application's HTTP server.\nOnly extract endpoints where you can determine the concrete HTTP method and path - do not guess or speculate about what paths might exist.\nDo not extract code that merely creates a server or groups routes without binding a specific path to a handler.\nThese routes must be valid RFC HTTP verbs (GET, POST, PUT, DELETE, PATCH).\nParameterised URL path segments must be expressed in the {id} format. For example, /users/:id/config should be /users/{id}/config, and /users/<userId> should be /users/{userId}.\nIf you cannot confidently determine the path, return an empty list for endpoints.\nThe start and end line must capture the entire syntactic chunk registering the endpoint.\nThis includes the handler code for the endpoint if the line that registers it is immediately followed\nby a function/method/lambda that is the entrypoint for that endpoint when it's called\n\n--ANTHROPIC-CACHE--"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:28.691770089Z"
+          }
+        }
+      ],
+      "id": "",
+      "params": {
+        "temperature": 1.0,
+        "schema": {
+          "type": "ai.koog.prompt.params.LLMParams.Schema.JSON.Standard",
+          "name": "ExtractedEndpoints",
+          "schema": {
+            "$id": "ExtractedEndpoints",
+            "$defs": {
+              "io.kerno.agent.index.EndpointMetadata": {
+                "type": "object",
+                "properties": {
+                  "method": {
+                    "type": "string",
+                    "enum": [
+                      "GET",
+                      "POST",
+                      "PUT",
+                      "DELETE",
+                      "PATCH"
+                    ]
+                  },
+                  "path": {
+                    "type": "string",
+                    "description": "A valid RFC URL path e.g. / or /api/some/end/point"
+                  },
+                  "startLine": {
+                    "type": "integer",
+                    "description": "The first line of code registering this route, ignoring comments"
+                  },
+                  "endLine": {
+                    "type": "integer",
+                    "description": "The last line of code registering this route, ignoring comments"
+                  }
+                },
+                "required": [
+                  "method",
+                  "path",
+                  "startLine",
+                  "endLine"
+                ],
+                "additionalProperties": false
+              },
+              "io.kerno.agent.index.ExtractedEndpoints": {
+                "type": "object",
+                "properties": {
+                  "endpoints": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/io.kerno.agent.index.EndpointMetadata"
+                    }
+                  }
+                },
+                "required": [
+                  "endpoints"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "type": "object",
+            "properties": {
+              "endpoints": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/io.kerno.agent.index.EndpointMetadata"
+                }
+              }
+            },
+            "required": [
+              "endpoints"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  }
+}

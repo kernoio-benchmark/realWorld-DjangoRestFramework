@@ -1,0 +1,203 @@
+{
+  "response": [
+    {
+      "type": "ai.koog.prompt.message.Message.Assistant",
+      "parts": [
+        {
+          "type": "text",
+          "text": "{\"securitySchemes\":[],\"envVars\":[],\"externalServices\":[]}\n"
+        }
+      ],
+      "metaInfo": {
+        "timestamp": "2026-02-24T13:23:13.663970135Z",
+        "totalTokensCount": 8579,
+        "inputTokensCount": 6374,
+        "outputTokensCount": 2205
+      },
+      "finishReason": "stop"
+    }
+  ],
+  "request": {
+    "prompt": {
+      "messages": [
+        {
+          "type": "ai.koog.prompt.message.Message.System",
+          "parts": [
+            {
+              "text": "You are a precise code analyzer. Extract only what is explicitly present in the code or derivable from the file path.\nDo not speculate, infer, or guess about what might exist - only report what you can directly observe.\nWhen uncertain, return empty results rather than guessing.\n"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:54.743171758Z"
+          }
+        },
+        {
+          "type": "ai.koog.prompt.message.Message.User",
+          "parts": [
+            {
+              "type": "text",
+              "text": "# staticfiles/admin/css/vendor/select2/select2.css\nNote: the following text has been prefixed with line numbers and a | which is not part of the original content\n```css\n1|.select2-container {\n2|  box-sizing: border-box;\n3|  display: inline-block;\n4|  margin: 0;\n5|  position: relative;\n6|  vertical-align: middle; }\n7|  .select2-container .select2-selection--single {\n8|    box-sizing: border-box;\n9|    cursor: pointer;\n10|    display: block;\n11|    height: 28px;\n12|    user-select: none;\n13|    -webkit-user-select: none; }\n14|    .select2-container .select2-selection--single .select2-selection__rendered {\n15|      display: block;\n16|      padding-left: 8px;\n17|      padding-right: 20px;\n18|      overflow: hidden;\n19|      text-overflow: ellipsis;\n20|      white-space: nowrap; }\n21|    .select2-container .select2-selection--single .select2-selection__clear {\n22|      position: relative; }\n23|  .select2-container[dir=\"rtl\"] .select2-selection--single .select2-selection__rendered {\n24|    padding-right: 8px;\n25|    padding-left: 20px; }\n26|  .select2-container .select2-selection--multiple {\n27|    box-sizing: border-box;\n28|    cursor: pointer;\n29|    display: block;\n30|    min-height: 32px;\n31|    user-select: none;\n32|    -webkit-user-select: none; }\n33|    .select2-container .select2-selection--multiple .select2-selection__rendered {\n34|      display: inline-block;\n35|      overflow: hidden;\n36|      padding-left: 8px;\n37|      text-overflow: ellipsis;\n38|      white-space: nowrap; }\n39|  .select2-container .select2-search--inline {\n40|    float: left; }\n41|    .select2-container .select2-search--inline .select2-search__field {\n42|      box-sizing: border-box;\n43|      border: none;\n44|      font-size: 100%;\n45|      margin-top: 5px;\n46|      padding: 0; }\n47|      .select2-container .select2-search--inline .select2-search__field::-webkit-search-cancel-button {\n48|        -webkit-appearance: none; }\n49|\n50|.select2-dropdown {\n51|  background-color: white;\n52|  border: 1px solid #aaa;\n53|  border-radius: 4px;\n54|  box-sizing: border-box;\n55|  display: block;\n56|  position: absolute;\n57|  left: -100000px;\n58|  width: 100%;\n59|  z-index: 1051; }\n60|\n61|.select2-results {\n62|  display: block; }\n63|\n64|.select2-results__options {\n65|  list-style: none;\n66|  margin: 0;\n67|  padding: 0; }\n68|\n69|.select2-results__option {\n70|  padding: 6px;\n71|  user-select: none;\n72|  -webkit-user-select: none; }\n73|  .select2-results__option[aria-selected] {\n74|    cursor: pointer; }\n75|\n76|.select2-container--open .select2-dropdown {\n77|  left: 0; }\n78|\n79|.select2-container--open .select2-dropdown--above {\n80|  border-bottom: none;\n81|  border-bottom-left-radius: 0;\n82|  border-bottom-right-radius: 0; }\n83|\n84|.select2-container--open .select2-dropdown--below {\n85|  border-top: none;\n86|  border-top-left-radius: 0;\n87|  border-top-right-radius: 0; }\n88|\n89|.select2-search--dropdown {\n90|  display: block;\n91|  padding: 4px; }\n92|  .select2-search--dropdown .select2-search__field {\n93|    padding: 4px;\n94|    width: 100%;\n95|    box-sizing: border-box; }\n96|    .select2-search--dropdown .select2-search__field::-webkit-search-cancel-button {\n97|      -webkit-appearance: none; }\n98|  .select2-search--dropdown.select2-search--hide {\n99|    display: none; }\n100|\n101|.select2-close-mask {\n102|  border: 0;\n103|  margin: 0;\n104|  padding: 0;\n105|  display: block;\n106|  position: fixed;\n107|  left: 0;\n108|  top: 0;\n109|  min-height: 100%;\n110|  min-width: 100%;\n111|  height: auto;\n112|  width: auto;\n113|  opacity: 0;\n114|  z-index: 99;\n115|  background-color: #fff;\n116|  filter: alpha(opacity=0); }\n117|\n118|.select2-hidden-accessible {\n119|  border: 0 !important;\n120|  clip: rect(0 0 0 0) !important;\n121|  -webkit-clip-path: inset(50%) !important;\n122|  clip-path: inset(50%) !important;\n123|  height: 1px !important;\n124|  overflow: hidden !important;\n125|  padding: 0 !important;\n126|  position: absolute !important;\n127|  width: 1px !important;\n128|  white-space: nowrap !important; }\n129|\n130|.select2-container--default .select2-selection--single {\n131|  background-color: #fff;\n132|  border: 1px solid #aaa;\n133|  border-radius: 4px; }\n134|  .select2-container--default .select2-selection--single .select2-selection__rendered {\n135|    color: #444;\n136|    line-height: 28px; }\n137|  .select2-container--default .select2-selection--single .select2-selection__clear {\n138|    cursor: pointer;\n139|    float: right;\n140|    font-weight: bold; }\n141|  .select2-container--default .select2-selection--single .select2-selection__placeholder {\n142|    color: #999; }\n143|  .select2-container--default .select2-selection--single .select2-selection__arrow {\n144|    height: 26px;\n145|    position: absolute;\n146|    top: 1px;\n147|    right: 1px;\n148|    width: 20px; }\n149|    .select2-container--default .select2-selection--single .select2-selection__arrow b {\n150|      border-color: #888 transparent transparent transparent;\n151|      border-style: solid;\n152|      border-width: 5px 4px 0 4px;\n153|      height: 0;\n154|      left: 50%;\n155|      margin-left: -4px;\n156|      margin-top: -2px;\n157|      position: absolute;\n158|      top: 50%;\n159|      width: 0; }\n160|\n161|.select2-container--default[dir=\"rtl\"] .select2-selection--single .select2-selection__clear {\n162|  float: left; }\n163|\n164|.select2-container--default[dir=\"rtl\"] .select2-selection--single .select2-selection__arrow {\n165|  left: 1px;\n166|  right: auto; }\n167|\n168|.select2-container--default.select2-container--disabled .select2-selection--single {\n169|  background-color: #eee;\n170|  cursor: default; }\n171|  .select2-container--default.select2-container--disabled .select2-selection--single .select2-selection__clear {\n172|    display: none; }\n173|\n174|.select2-container--default.select2-container--open .select2-selection--single .select2-selection__arrow b {\n175|  border-color: transparent transparent #888 transparent;\n176|  border-width: 0 4px 5px 4px; }\n177|\n178|.select2-container--default .select2-selection--multiple {\n179|  background-color: white;\n180|  border: 1px solid #aaa;\n181|  border-radius: 4px;\n182|  cursor: text; }\n183|  .select2-container--default .select2-selection--multiple .select2-selection__rendered {\n184|    box-sizing: border-box;\n185|    list-style: none;\n186|    margin: 0;\n187|    padding: 0 5px;\n188|    width: 100%; }\n189|    .select2-container--default .select2-selection--multiple .select2-selection__rendered li {\n190|      list-style: none; }\n191|  .select2-container--default .select2-selection--multiple .select2-selection__clear {\n192|    cursor: pointer;\n193|    float: right;\n194|    font-weight: bold;\n195|    margin-top: 5px;\n196|    margin-right: 10px;\n197|    padding: 1px; }\n198|  .select2-container--default .select2-selection--multiple .select2-selection__choice {\n199|    background-color: #e4e4e4;\n200|    border: 1px solid #aaa;\n201|    border-radius: 4px;\n202|    cursor: default;\n203|    float: left;\n204|    margin-right: 5px;\n205|    margin-top: 5px;\n206|    padding: 0 5px; }\n207|  .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {\n208|    color: #999;\n209|    cursor: pointer;\n210|    display: inline-block;\n211|    font-weight: bold;\n212|    margin-right: 2px; }\n213|    .select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover {\n214|      color: #333; }\n215|\n216|.select2-container--default[dir=\"rtl\"] .select2-selection--multiple .select2-selection__choice, .select2-container--default[dir=\"rtl\"] .select2-selection--multiple .select2-search--inline {\n217|  float: right; }\n218|\n219|.select2-container--default[dir=\"rtl\"] .select2-selection--multiple .select2-selection__choice {\n220|  margin-left: 5px;\n221|  margin-right: auto; }\n222|\n223|.select2-container--default[dir=\"rtl\"] .select2-selection--multiple .select2-selection__choice__remove {\n224|  margin-left: 2px;\n225|  margin-right: auto; }\n226|\n227|.select2-container--default.select2-container--focus .select2-selection--multiple {\n228|  border: solid black 1px;\n229|  outline: 0; }\n230|\n231|.select2-container--default.select2-container--disabled .select2-selection--multiple {\n232|  background-color: #eee;\n233|  cursor: default; }\n234|\n235|.select2-container--default.select2-container--disabled .select2-selection__choice__remove {\n236|  display: none; }\n237|\n238|.select2-container--default.select2-container--open.select2-container--above .select2-selection--single, .select2-container--default.select2-container--open.select2-container--above .select2-selection--multiple {\n239|  border-top-left-radius: 0;\n240|  border-top-right-radius: 0; }\n241|\n242|.select2-container--default.select2-container--open.select2-container--below .select2-selection--single, .select2-container--default.select2-container--open.select2-container--below .select2-selection--multiple {\n243|  border-bottom-left-radius: 0;\n244|  border-bottom-right-radius: 0; }\n245|\n246|.select2-container--default .select2-search--dropdown .select2-search__field {\n247|  border: 1px solid #aaa; }\n248|\n249|.select2-container--default .select2-search--inline .select2-search__field {\n250|  background: transparent;\n251|  border: none;\n252|  outline: 0;\n253|  box-shadow: none;\n254|  -webkit-appearance: textfield; }\n255|\n256|.select2-container--default .select2-results > .select2-results__options {\n257|  max-height: 200px;\n258|  overflow-y: auto; }\n259|\n260|.select2-container--default .select2-results__option[role=group] {\n261|  padding: 0; }\n262|\n263|.select2-container--default .select2-results__option[aria-disabled=true] {\n264|  color: #999; }\n265|\n266|.select2-container--default .select2-results__option[aria-selected=true] {\n267|  background-color: #ddd; }\n268|\n269|.select2-container--default .select2-results__option .select2-results__option {\n270|  padding-left: 1em; }\n271|  .select2-container--default .select2-results__option .select2-results__option .select2-results__group {\n272|    padding-left: 0; }\n273|  .select2-container--default .select2-results__option .select2-results__option .select2-results__option {\n274|    margin-left: -1em;\n275|    padding-left: 2em; }\n276|    .select2-container--default .select2-results__option .select2-results__option .select2-results__option .select2-results__option {\n277|      margin-left: -2em;\n278|      padding-left: 3em; }\n279|      .select2-container--default .select2-results__option .select2-results__option .select2-results__option .select2-results__option .select2-results__option {\n280|        margin-left: -3em;\n281|        padding-left: 4em; }\n282|        .select2-container--default .select2-results__option .select2-results__option .select2-results__option .select2-results__option .select2-results__option .select2-results__option {\n283|          margin-left: -4em;\n284|          padding-left: 5em; }\n285|          .select2-container--default .select2-results__option .select2-results__option .select2-results__option .select2-results__option .select2-results__option .select2-results__option .select2-results__option {\n286|            margin-left: -5em;\n287|            padding-left: 6em; }\n288|\n289|.select2-container--default .select2-results__option--highlighted[aria-selected] {\n290|  background-color: #5897fb;\n291|  color: white; }\n292|\n293|.select2-container--default .select2-results__group {\n294|  cursor: default;\n295|  display: block;\n296|  padding: 6px; }\n297|\n298|.select2-container--classic .select2-selection--single {\n299|  background-color: #f7f7f7;\n300|  border: 1px solid #aaa;\n301|  border-radius: 4px;\n302|  outline: 0;\n303|  background-image: -webkit-linear-gradient(top, white 50%, #eeeeee 100%);\n304|  background-image: -o-linear-gradient(top, white 50%, #eeeeee 100%);\n305|  background-image: linear-gradient(to bottom, white 50%, #eeeeee 100%);\n306|  background-repeat: repeat-x;\n307|  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#FFFFFFFF', endColorstr='#FFEEEEEE', GradientType=0); }\n308|  .select2-container--classic .select2-selection--single:focus {\n309|    border: 1px solid #5897fb; }\n310|  .select2-container--classic .select2-selection--single .select2-selection__rendered {\n311|    color: #444;\n312|    line-height: 28px; }\n313|  .select2-container--classic .select2-selection--single .select2-selection__clear {\n314|    cursor: pointer;\n315|    float: right;\n316|    font-weight: bold;\n317|    margin-right: 10px; }\n318|  .select2-container--classic .select2-selection--single .select2-selection__placeholder {\n319|    color: #999; }\n320|  .select2-container--classic .select2-selection--single .select2-selection__arrow {\n321|    background-color: #ddd;\n322|    border: none;\n323|    border-left: 1px solid #aaa;\n324|    border-top-right-radius: 4px;\n325|    border-bottom-right-radius: 4px;\n326|    height: 26px;\n327|    position: absolute;\n328|    top: 1px;\n329|    right: 1px;\n330|    width: 20px;\n331|    background-image: -webkit-linear-gradient(top, #eeeeee 50%, #cccccc 100%);\n332|    background-image: -o-linear-gradient(top, #eeeeee 50%, #cccccc 100%);\n333|    background-image: linear-gradient(to bottom, #eeeeee 50%, #cccccc 100%);\n334|    background-repeat: repeat-x;\n335|    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#FFEEEEEE', endColorstr='#FFCCCCCC', GradientType=0); }\n336|    .select2-container--classic .select2-selection--single .select2-selection__arrow b {\n337|      border-color: #888 transparent transparent transparent;\n338|      border-style: solid;\n339|      border-width: 5px 4px 0 4px;\n340|      height: 0;\n341|      left: 50%;\n342|      margin-left: -4px;\n343|      margin-top: -2px;\n344|      position: absolute;\n345|      top: 50%;\n346|      width: 0; }\n347|\n348|.select2-container--classic[dir=\"rtl\"] .select2-selection--single .select2-selection__clear {\n349|  float: left; }\n350|\n351|.select2-container--classic[dir=\"rtl\"] .select2-selection--single .select2-selection__arrow {\n352|  border: none;\n353|  border-right: 1px solid #aaa;\n354|  border-radius: 0;\n355|  border-top-left-radius: 4px;\n356|  border-bottom-left-radius: 4px;\n357|  left: 1px;\n358|  right: auto; }\n359|\n360|.select2-container--classic.select2-container--open .select2-selection--single {\n361|  border: 1px solid #5897fb; }\n362|  .select2-container--classic.select2-container--open .select2-selection--single .select2-selection__arrow {\n363|    background: transparent;\n364|    border: none; }\n365|    .select2-container--classic.select2-container--open .select2-selection--single .select2-selection__arrow b {\n366|      border-color: transparent transparent #888 transparent;\n367|      border-width: 0 4px 5px 4px; }\n368|\n369|.select2-container--classic.select2-container--open.select2-container--above .select2-selection--single {\n370|  border-top: none;\n371|  border-top-left-radius: 0;\n372|  border-top-right-radius: 0;\n373|  background-image: -webkit-linear-gradient(top, white 0%, #eeeeee 50%);\n374|  background-image: -o-linear-gradient(top, white 0%, #eeeeee 50%);\n375|  background-image: linear-gradient(to bottom, white 0%, #eeeeee 50%);\n376|  background-repeat: repeat-x;\n377|  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#FFFFFFFF', endColorstr='#FFEEEEEE', GradientType=0); }\n378|\n379|.select2-container--classic.select2-container--open.select2-container--below .select2-selection--single {\n380|  border-bottom: none;\n381|  border-bottom-left-radius: 0;\n382|  border-bottom-right-radius: 0;\n383|  background-image: -webkit-linear-gradient(top, #eeeeee 50%, white 100%);\n384|  background-image: -o-linear-gradient(top, #eeeeee 50%, white 100%);\n385|  background-image: linear-gradient(to bottom, #eeeeee 50%, white 100%);\n386|  background-repeat: repeat-x;\n387|  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#FFEEEEEE', endColorstr='#FFFFFFFF', GradientType=0); }\n388|\n389|.select2-container--classic .select2-selection--multiple {\n390|  background-color: white;\n391|  border: 1px solid #aaa;\n392|  border-radius: 4px;\n393|  cursor: text;\n394|  outline: 0; }\n395|  .select2-container--classic .select2-selection--multiple:focus {\n396|    border: 1px solid #5897fb; }\n397|  .select2-container--classic .select2-selection--multiple .select2-selection__rendered {\n398|    list-style: none;\n399|    margin: 0;\n400|    padding: 0 5px; }\n401|  .select2-container--classic .select2-selection--multiple .select2-selection__clear {\n402|    display: none; }\n403|  .select2-container--classic .select2-selection--multiple .select2-selection__choice {\n404|    background-color: #e4e4e4;\n405|    border: 1px solid #aaa;\n406|    border-radius: 4px;\n407|    cursor: default;\n408|    float: left;\n409|    margin-right: 5px;\n410|    margin-top: 5px;\n411|    padding: 0 5px; }\n412|  .select2-container--classic .select2-selection--multiple .select2-selection__choice__remove {\n413|    color: #888;\n414|    cursor: pointer;\n415|    display: inline-block;\n416|    font-weight: bold;\n417|    margin-right: 2px; }\n418|    .select2-container--classic .select2-selection--multiple .select2-selection__choice__remove:hover {\n419|      color: #555; }\n420|\n421|.select2-container--classic[dir=\"rtl\"] .select2-selection--multiple .select2-selection__choice {\n422|  float: right;\n423|  margin-left: 5px;\n424|  margin-right: auto; }\n425|\n426|.select2-container--classic[dir=\"rtl\"] .select2-selection--multiple .select2-selection__choice__remove {\n427|  margin-left: 2px;\n428|  margin-right: auto; }\n429|\n430|.select2-container--classic.select2-container--open .select2-selection--multiple {\n431|  border: 1px solid #5897fb; }\n432|\n433|.select2-container--classic.select2-container--open.select2-container--above .select2-selection--multiple {\n434|  border-top: none;\n435|  border-top-left-radius: 0;\n436|  border-top-right-radius: 0; }\n437|\n438|.select2-container--classic.select2-container--open.select2-container--below .select2-selection--multiple {\n439|  border-bottom: none;\n440|  border-bottom-left-radius: 0;\n441|  border-bottom-right-radius: 0; }\n442|\n443|.select2-container--classic .select2-search--dropdown .select2-search__field {\n444|  border: 1px solid #aaa;\n445|  outline: 0; }\n446|\n447|.select2-container--classic .select2-search--inline .select2-search__field {\n448|  outline: 0;\n449|  box-shadow: none; }\n450|\n451|.select2-container--classic .select2-dropdown {\n452|  background-color: white;\n453|  border: 1px solid transparent; }\n454|\n455|.select2-container--classic .select2-dropdown--above {\n456|  border-bottom: none; }\n457|\n458|.select2-container--classic .select2-dropdown--below {\n459|  border-top: none; }\n460|\n461|.select2-container--classic .select2-results > .select2-results__options {\n462|  max-height: 200px;\n463|  overflow-y: auto; }\n464|\n465|.select2-container--classic .select2-results__option[role=group] {\n466|  padding: 0; }\n467|\n468|.select2-container--classic .select2-results__option[aria-disabled=true] {\n469|  color: grey; }\n470|\n471|.select2-container--classic .select2-results__option--highlighted[aria-selected] {\n472|  background-color: #3875d7;\n473|  color: white; }\n474|\n475|.select2-container--classic .select2-results__group {\n476|  cursor: default;\n477|  display: block;\n478|  padding: 6px; }\n479|\n480|.select2-container--classic.select2-container--open .select2-dropdown {\n481|  border-color: #5897fb; }\n482|\n```"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:54.744726522Z"
+          }
+        },
+        {
+          "type": "ai.koog.prompt.message.Message.User",
+          "parts": [
+            {
+              "type": "text",
+              "text": "# Constraints\nIn the following tasks, do not extract meaning from comments within files\n\n# Task 1: Extract External Services\nList all ExternalTcpService that can be inferred from this code.\nIf the name of external service used cannot be determined, then do not include it.\nIf this code does not perform any registration of routes in an HTTP server, return an empty list for endpoints.\nThe start and end line must capture the entire syntactic chunk that infers the external service\n\n# Task 2: Extract Security Schemes\nList all the HttpSecurityScheme that are configured by this code.\nList all the HttpSecurityScheme that are configured by this code.\nThe start and end line must capture the entire syntactic configuring the scheme\n\n# Task 4: Extract Environment Variables\nList all EnvVars accessed by this code.\n--ANTHROPIC-CACHE--"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:54.744762809Z"
+          }
+        }
+      ],
+      "id": "",
+      "params": {
+        "temperature": 1.0,
+        "schema": {
+          "type": "ai.koog.prompt.params.LLMParams.Schema.JSON.Standard",
+          "name": "ExtractedSemanticOutput",
+          "schema": {
+            "$id": "ExtractedSemanticOutput",
+            "$defs": {
+              "io.kerno.agent.index.ExternalTcpService": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "lineStart": {
+                    "type": "integer",
+                    "description": "The first line of code communicating with this external service, ignoring comments"
+                  },
+                  "lineEnd": {
+                    "type": "integer",
+                    "description": "The last line of code communicating with this external service, ignoring comments"
+                  }
+                },
+                "required": [
+                  "name",
+                  "lineStart",
+                  "lineEnd"
+                ],
+                "additionalProperties": false
+              },
+              "io.kerno.agent.index.HttpSecurityScheme": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "http",
+                      "apiKey",
+                      "openIdConnect",
+                      "oauth2"
+                    ],
+                    "description": "The first line of code implying this security scheme, ignoring comments"
+                  },
+                  "lineStart": {
+                    "type": "integer",
+                    "description": "The first line of code implying this security scheme, ignoring comments"
+                  },
+                  "lineEnd": {
+                    "type": "integer",
+                    "description": "The last line of code implying this security scheme, ignoring comments"
+                  }
+                },
+                "required": [
+                  "type",
+                  "lineStart",
+                  "lineEnd"
+                ],
+                "additionalProperties": false
+              },
+              "io.kerno.agent.index.EnvVar": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "lineStart": {
+                    "type": "integer",
+                    "description": "The first line of code reading this environment variable, ignoring comments"
+                  },
+                  "lineEnd": {
+                    "type": "integer",
+                    "description": "The last line of code reading this environment variable, ignoring comments"
+                  }
+                },
+                "required": [
+                  "key",
+                  "lineStart",
+                  "lineEnd"
+                ],
+                "additionalProperties": false
+              },
+              "io.kerno.agent.index.ExtractedSemanticOutput": {
+                "type": "object",
+                "properties": {
+                  "externalServices": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/io.kerno.agent.index.ExternalTcpService"
+                    }
+                  },
+                  "securitySchemes": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/io.kerno.agent.index.HttpSecurityScheme"
+                    }
+                  },
+                  "envVars": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/io.kerno.agent.index.EnvVar"
+                    }
+                  }
+                },
+                "required": [
+                  "externalServices",
+                  "securitySchemes",
+                  "envVars"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "type": "object",
+            "properties": {
+              "externalServices": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/io.kerno.agent.index.ExternalTcpService"
+                }
+              },
+              "securitySchemes": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/io.kerno.agent.index.HttpSecurityScheme"
+                }
+              },
+              "envVars": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/io.kerno.agent.index.EnvVar"
+                }
+              }
+            },
+            "required": [
+              "externalServices",
+              "securitySchemes",
+              "envVars"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  }
+}

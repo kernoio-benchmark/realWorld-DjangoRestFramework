@@ -1,0 +1,203 @@
+{
+  "response": [
+    {
+      "type": "ai.koog.prompt.message.Message.Assistant",
+      "parts": [
+        {
+          "type": "text",
+          "text": "{\"envVars\":[],\"externalServices\":[],\"securitySchemes\":[]}"
+        }
+      ],
+      "metaInfo": {
+        "timestamp": "2026-02-24T13:23:01.937606137Z",
+        "totalTokensCount": 2853,
+        "inputTokensCount": 1800,
+        "outputTokensCount": 1053
+      },
+      "finishReason": "stop"
+    }
+  ],
+  "request": {
+    "prompt": {
+      "messages": [
+        {
+          "type": "ai.koog.prompt.message.Message.System",
+          "parts": [
+            {
+              "text": "You are a precise code analyzer. Extract only what is explicitly present in the code or derivable from the file path.\nDo not speculate, infer, or guess about what might exist - only report what you can directly observe.\nWhen uncertain, return empty results rather than guessing.\n"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:50.817372432Z"
+          }
+        },
+        {
+          "type": "ai.koog.prompt.message.Message.User",
+          "parts": [
+            {
+              "type": "text",
+              "text": "# accounts/views.py\nNote: the following text has been prefixed with line numbers and a | which is not part of the original content\n```py\n1|from rest_framework.decorators import api_view, action\n2|from rest_framework.response import Response \n3|from rest_framework import status, views, viewsets\n4|from django.contrib.auth import authenticate\n5|from rest_framework_simplejwt.tokens import RefreshToken\n6|from rest_framework.permissions import IsAuthenticated, IsAuthenticatedOrReadOnly\n7|\n8|from accounts.models import User\n9|from accounts.serializers import UserSerializer, ProfileSerializer\n10|\n11|\n12|@api_view(['POST',])\n13|def account_registration(request):\n14|    try:\n15|        user_data = request.data.get('user')\n16|        \n17|        serializer = UserSerializer(data=user_data)\n18|        serializer.is_valid(raise_exception=True)\n19|        serializer.save()  \n20|        return Response({\"user\": serializer.data}, status=status.HTTP_201_CREATED)\n21|    \n22|    except Exception:\n23|        return Response(status=status.HTTP_400_BAD_REQUEST)\n24|\n25|\n26|@api_view(['POST',])\n27|def account_login(request):\n28|    try:\n29|        user_data = request.data.get('user')\n30|        user = authenticate(email=user_data['email'], password=user_data['password']) \n31|        serializer = UserSerializer(user)\n32|        jwt_token = RefreshToken.for_user(user)\n33|        serializer_data = serializer.data\n34|        serializer_data['token'] = str(jwt_token.access_token)\n35|        response_data = {\n36|            \"user\": serializer_data,\n37|        }\n38|        return Response(response_data, status=status.HTTP_202_ACCEPTED)\n39|    \n40|    except Exception:\n41|        return Response(status=status.HTTP_400_BAD_REQUEST)\n42|\n43|\n44|class UserView(views.APIView):\n45|    permission_classes = [IsAuthenticated]\n46|    \n47|    def get(self, request, format=None):\n48|        user = self.request.user\n49|        serializer = UserSerializer(user)\n50|        return Response(serializer.data, status=status.HTTP_200_OK)\n51|    \n52|    def put(self, request, format=None, pk=None):\n53|        user = self.request.user\n54|        user_data = request.data.get('user')\n55|        \n56|        user.email = user_data['email'] \n57|        user.bio = user_data['bio']\n58|        user.image = user_data['image']\n59|        user.save()\n60|        \n61|        serializer = UserSerializer(user)\n62|        \n63|        return Response(serializer.data, status=status.HTTP_200_OK)\n64|\n65|\n66|class ProfileDetailView(viewsets.ModelViewSet):\n67|    \n68|    queryset = User.objects.all()\n69|    serializer_class = ProfileSerializer\n70|    permission_classes = [IsAuthenticated]\n71|    lookup_field = 'username'\n72|    http_method_names = ['get', 'post', 'delete']\n73|    \n74|    def get_permissions(self):\n75|        if self.action == 'list':\n76|            return [IsAuthenticatedOrReadOnly(),]\n77|        return super().get_permissions()\n78|    \n79|    def list(self, request, username=None, *args, **kwargs):\n80|        try: \n81|            profile = User.objects.get(username=username)\n82|            serializer = self.get_serializer(profile)\n83|            return Response({\"profile\": serializer.data})\n84|\n85|        except Exception:\n86|            return Response({\"errors\": {\n87|                \"body\": [\n88|                    \"Invalid User\"\n89|                ]\n90|            }})\n91|    \n92|    @action(detail=True, methods=['post', 'delete'])\n93|    def follow(self, request, username=None, *args, **kwargs):\n94|        if request.method == 'POST':\n95|          \n96|            profile = self.get_object()\n97|            follower = request.user\n98|            if profile == follower:\n99|                return Response({\"errors\": {\n100|                    \"body\": [\n101|                        \"Invalid follow Request\"\n102|                    ]\n103|                }}, status=status.HTTP_400_BAD_REQUEST)\n104|                \n105|            profile.followers.add(follower)\n106|            serializer = self.get_serializer(profile)\n107|            return Response({ \"profile\": serializer.data })  \n108|            \n109|        elif request.method == 'DELETE':\n110|            \n111|            profile = self.get_object()\n112|            follower = request.user\n113|            if profile == follower:\n114|                return Response({\"errors\": {\n115|                    \"body\": [\n116|                        \"Invalid follow Request\"\n117|                    ]\n118|                }}, status=status.HTTP_400_BAD_REQUEST)\n119|                \n120|            if not profile.followers.filter(pk=follower.id).exists():\n121|                return Response({\"errors\": {\n122|                    \"body\": [\n123|                        \"Invalid follow Request\"\n124|                    ]\n125|                }}, status=status.HTTP_400_BAD_REQUEST)\n126|                \n127|            profile.followers.remove(follower)\n128|            serializer = self.get_serializer(profile)\n129|            return Response({ \"profile\": serializer.data })\n130|        \n131|            \n132|\n```"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:50.817445595Z"
+          }
+        },
+        {
+          "type": "ai.koog.prompt.message.Message.User",
+          "parts": [
+            {
+              "type": "text",
+              "text": "# Constraints\nIn the following tasks, do not extract meaning from comments within files\n\n# Task 1: Extract External Services\nList all ExternalTcpService that can be inferred from this code.\nIf the name of external service used cannot be determined, then do not include it.\nIf this code does not perform any registration of routes in an HTTP server, return an empty list for endpoints.\nThe start and end line must capture the entire syntactic chunk that infers the external service\n\n# Task 2: Extract Security Schemes\nList all the HttpSecurityScheme that are configured by this code.\nList all the HttpSecurityScheme that are configured by this code.\nThe start and end line must capture the entire syntactic configuring the scheme\n\n# Task 4: Extract Environment Variables\nList all EnvVars accessed by this code.\n--ANTHROPIC-CACHE--"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:50.817475274Z"
+          }
+        }
+      ],
+      "id": "",
+      "params": {
+        "temperature": 1.0,
+        "schema": {
+          "type": "ai.koog.prompt.params.LLMParams.Schema.JSON.Standard",
+          "name": "ExtractedSemanticOutput",
+          "schema": {
+            "$id": "ExtractedSemanticOutput",
+            "$defs": {
+              "io.kerno.agent.index.ExternalTcpService": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "lineStart": {
+                    "type": "integer",
+                    "description": "The first line of code communicating with this external service, ignoring comments"
+                  },
+                  "lineEnd": {
+                    "type": "integer",
+                    "description": "The last line of code communicating with this external service, ignoring comments"
+                  }
+                },
+                "required": [
+                  "name",
+                  "lineStart",
+                  "lineEnd"
+                ],
+                "additionalProperties": false
+              },
+              "io.kerno.agent.index.HttpSecurityScheme": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "http",
+                      "apiKey",
+                      "openIdConnect",
+                      "oauth2"
+                    ],
+                    "description": "The first line of code implying this security scheme, ignoring comments"
+                  },
+                  "lineStart": {
+                    "type": "integer",
+                    "description": "The first line of code implying this security scheme, ignoring comments"
+                  },
+                  "lineEnd": {
+                    "type": "integer",
+                    "description": "The last line of code implying this security scheme, ignoring comments"
+                  }
+                },
+                "required": [
+                  "type",
+                  "lineStart",
+                  "lineEnd"
+                ],
+                "additionalProperties": false
+              },
+              "io.kerno.agent.index.EnvVar": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "lineStart": {
+                    "type": "integer",
+                    "description": "The first line of code reading this environment variable, ignoring comments"
+                  },
+                  "lineEnd": {
+                    "type": "integer",
+                    "description": "The last line of code reading this environment variable, ignoring comments"
+                  }
+                },
+                "required": [
+                  "key",
+                  "lineStart",
+                  "lineEnd"
+                ],
+                "additionalProperties": false
+              },
+              "io.kerno.agent.index.ExtractedSemanticOutput": {
+                "type": "object",
+                "properties": {
+                  "externalServices": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/io.kerno.agent.index.ExternalTcpService"
+                    }
+                  },
+                  "securitySchemes": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/io.kerno.agent.index.HttpSecurityScheme"
+                    }
+                  },
+                  "envVars": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/io.kerno.agent.index.EnvVar"
+                    }
+                  }
+                },
+                "required": [
+                  "externalServices",
+                  "securitySchemes",
+                  "envVars"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "type": "object",
+            "properties": {
+              "externalServices": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/io.kerno.agent.index.ExternalTcpService"
+                }
+              },
+              "securitySchemes": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/io.kerno.agent.index.HttpSecurityScheme"
+                }
+              },
+              "envVars": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/io.kerno.agent.index.EnvVar"
+                }
+              }
+            },
+            "required": [
+              "externalServices",
+              "securitySchemes",
+              "envVars"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  }
+}

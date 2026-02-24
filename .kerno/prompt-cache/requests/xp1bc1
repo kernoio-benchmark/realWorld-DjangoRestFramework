@@ -1,0 +1,203 @@
+{
+  "response": [
+    {
+      "type": "ai.koog.prompt.message.Message.Assistant",
+      "parts": [
+        {
+          "type": "text",
+          "text": "{\"externalServices\":[],\"securitySchemes\":[],\"envVars\":[]}"
+        }
+      ],
+      "metaInfo": {
+        "timestamp": "2026-02-24T13:22:57.803946344Z",
+        "totalTokensCount": 4567,
+        "inputTokensCount": 3514,
+        "outputTokensCount": 1053
+      },
+      "finishReason": "stop"
+    }
+  ],
+  "request": {
+    "prompt": {
+      "messages": [
+        {
+          "type": "ai.koog.prompt.message.Message.System",
+          "parts": [
+            {
+              "text": "You are a precise code analyzer. Extract only what is explicitly present in the code or derivable from the file path.\nDo not speculate, infer, or guess about what might exist - only report what you can directly observe.\nWhen uncertain, return empty results rather than guessing.\n"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:46.400355484Z"
+          }
+        },
+        {
+          "type": "ai.koog.prompt.message.Message.User",
+          "parts": [
+            {
+              "type": "text",
+              "text": "# staticfiles/admin/css/autocomplete.css\nNote: the following text has been prefixed with line numbers and a | which is not part of the original content\n```css\n1|select.admin-autocomplete {\n2|    width: 20em;\n3|}\n4|\n5|.select2-container--admin-autocomplete.select2-container {\n6|    min-height: 30px;\n7|}\n8|\n9|.select2-container--admin-autocomplete .select2-selection--single,\n10|.select2-container--admin-autocomplete .select2-selection--multiple {\n11|    min-height: 30px;\n12|    padding: 0;\n13|}\n14|\n15|.select2-container--admin-autocomplete.select2-container--focus .select2-selection,\n16|.select2-container--admin-autocomplete.select2-container--open .select2-selection {\n17|    border-color: var(--body-quiet-color);\n18|    min-height: 30px;\n19|}\n20|\n21|.select2-container--admin-autocomplete.select2-container--focus .select2-selection.select2-selection--single,\n22|.select2-container--admin-autocomplete.select2-container--open .select2-selection.select2-selection--single {\n23|    padding: 0;\n24|}\n25|\n26|.select2-container--admin-autocomplete.select2-container--focus .select2-selection.select2-selection--multiple,\n27|.select2-container--admin-autocomplete.select2-container--open .select2-selection.select2-selection--multiple {\n28|    padding: 0;\n29|}\n30|\n31|.select2-container--admin-autocomplete .select2-selection--single {\n32|    background-color: var(--body-bg);\n33|    border: 1px solid var(--border-color);\n34|    border-radius: 4px;\n35|}\n36|\n37|.select2-container--admin-autocomplete .select2-selection--single .select2-selection__rendered {\n38|    color: var(--body-fg);\n39|    line-height: 30px;\n40|}\n41|\n42|.select2-container--admin-autocomplete .select2-selection--single .select2-selection__clear {\n43|    cursor: pointer;\n44|    float: right;\n45|    font-weight: bold;\n46|}\n47|\n48|.select2-container--admin-autocomplete .select2-selection--single .select2-selection__placeholder {\n49|    color: var(--body-quiet-color);\n50|}\n51|\n52|.select2-container--admin-autocomplete .select2-selection--single .select2-selection__arrow {\n53|    height: 26px;\n54|    position: absolute;\n55|    top: 1px;\n56|    right: 1px;\n57|    width: 20px;\n58|}\n59|\n60|.select2-container--admin-autocomplete .select2-selection--single .select2-selection__arrow b {\n61|    border-color: #888 transparent transparent transparent;\n62|    border-style: solid;\n63|    border-width: 5px 4px 0 4px;\n64|    height: 0;\n65|    left: 50%;\n66|    margin-left: -4px;\n67|    margin-top: -2px;\n68|    position: absolute;\n69|    top: 50%;\n70|    width: 0;\n71|}\n72|\n73|.select2-container--admin-autocomplete[dir=\"rtl\"] .select2-selection--single .select2-selection__clear {\n74|    float: left;\n75|}\n76|\n77|.select2-container--admin-autocomplete[dir=\"rtl\"] .select2-selection--single .select2-selection__arrow {\n78|    left: 1px;\n79|    right: auto;\n80|}\n81|\n82|.select2-container--admin-autocomplete.select2-container--disabled .select2-selection--single {\n83|    background-color: var(--darkened-bg);\n84|    cursor: default;\n85|}\n86|\n87|.select2-container--admin-autocomplete.select2-container--disabled .select2-selection--single .select2-selection__clear {\n88|    display: none;\n89|}\n90|\n91|.select2-container--admin-autocomplete.select2-container--open .select2-selection--single .select2-selection__arrow b {\n92|    border-color: transparent transparent #888 transparent;\n93|    border-width: 0 4px 5px 4px;\n94|}\n95|\n96|.select2-container--admin-autocomplete .select2-selection--multiple {\n97|    background-color: var(--body-bg);\n98|    border: 1px solid var(--border-color);\n99|    border-radius: 4px;\n100|    cursor: text;\n101|}\n102|\n103|.select2-container--admin-autocomplete .select2-selection--multiple .select2-selection__rendered {\n104|    box-sizing: border-box;\n105|    list-style: none;\n106|    margin: 0;\n107|    padding: 0 10px 5px 5px;\n108|    width: 100%;\n109|    display: flex;\n110|    flex-wrap: wrap;\n111|}\n112|\n113|.select2-container--admin-autocomplete .select2-selection--multiple .select2-selection__rendered li {\n114|    list-style: none;\n115|}\n116|\n117|.select2-container--admin-autocomplete .select2-selection--multiple .select2-selection__placeholder {\n118|    color: var(--body-quiet-color);\n119|    margin-top: 5px;\n120|    float: left;\n121|}\n122|\n123|.select2-container--admin-autocomplete .select2-selection--multiple .select2-selection__clear {\n124|    cursor: pointer;\n125|    float: right;\n126|    font-weight: bold;\n127|    margin: 5px;\n128|    position: absolute;\n129|    right: 0;\n130|}\n131|\n132|.select2-container--admin-autocomplete .select2-selection--multiple .select2-selection__choice {\n133|    background-color: var(--darkened-bg);\n134|    border: 1px solid var(--border-color);\n135|    border-radius: 4px;\n136|    cursor: default;\n137|    float: left;\n138|    margin-right: 5px;\n139|    margin-top: 5px;\n140|    padding: 0 5px;\n141|}\n142|\n143|.select2-container--admin-autocomplete .select2-selection--multiple .select2-selection__choice__remove {\n144|    color: var(--body-quiet-color);\n145|    cursor: pointer;\n146|    display: inline-block;\n147|    font-weight: bold;\n148|    margin-right: 2px;\n149|}\n150|\n151|.select2-container--admin-autocomplete .select2-selection--multiple .select2-selection__choice__remove:hover {\n152|    color: var(--body-fg);\n153|}\n154|\n155|.select2-container--admin-autocomplete[dir=\"rtl\"] .select2-selection--multiple .select2-selection__choice, .select2-container--admin-autocomplete[dir=\"rtl\"] .select2-selection--multiple .select2-selection__placeholder, .select2-container--admin-autocomplete[dir=\"rtl\"] .select2-selection--multiple .select2-search--inline {\n156|    float: right;\n157|}\n158|\n159|.select2-container--admin-autocomplete[dir=\"rtl\"] .select2-selection--multiple .select2-selection__choice {\n160|    margin-left: 5px;\n161|    margin-right: auto;\n162|}\n163|\n164|.select2-container--admin-autocomplete[dir=\"rtl\"] .select2-selection--multiple .select2-selection__choice__remove {\n165|    margin-left: 2px;\n166|    margin-right: auto;\n167|}\n168|\n169|.select2-container--admin-autocomplete.select2-container--focus .select2-selection--multiple {\n170|    border: solid var(--body-quiet-color) 1px;\n171|    outline: 0;\n172|}\n173|\n174|.select2-container--admin-autocomplete.select2-container--disabled .select2-selection--multiple {\n175|    background-color: var(--darkened-bg);\n176|    cursor: default;\n177|}\n178|\n179|.select2-container--admin-autocomplete.select2-container--disabled .select2-selection__choice__remove {\n180|    display: none;\n181|}\n182|\n183|.select2-container--admin-autocomplete.select2-container--open.select2-container--above .select2-selection--single, .select2-container--admin-autocomplete.select2-container--open.select2-container--above .select2-selection--multiple {\n184|    border-top-left-radius: 0;\n185|    border-top-right-radius: 0;\n186|}\n187|\n188|.select2-container--admin-autocomplete.select2-container--open.select2-container--below .select2-selection--single, .select2-container--admin-autocomplete.select2-container--open.select2-container--below .select2-selection--multiple {\n189|    border-bottom-left-radius: 0;\n190|    border-bottom-right-radius: 0;\n191|}\n192|\n193|.select2-container--admin-autocomplete .select2-search--dropdown {\n194|    background: var(--darkened-bg);\n195|}\n196|\n197|.select2-container--admin-autocomplete .select2-search--dropdown .select2-search__field {\n198|    background: var(--body-bg);\n199|    color: var(--body-fg);\n200|    border: 1px solid var(--border-color);\n201|    border-radius: 4px;\n202|}\n203|\n204|.select2-container--admin-autocomplete .select2-search--inline .select2-search__field {\n205|    background: transparent;\n206|    color: var(--body-fg);\n207|    border: none;\n208|    outline: 0;\n209|    box-shadow: none;\n210|    -webkit-appearance: textfield;\n211|}\n212|\n213|.select2-container--admin-autocomplete .select2-results > .select2-results__options {\n214|    max-height: 200px;\n215|    overflow-y: auto;\n216|    color: var(--body-fg);\n217|    background: var(--body-bg);\n218|}\n219|\n220|.select2-container--admin-autocomplete .select2-results__option[role=group] {\n221|    padding: 0;\n222|}\n223|\n224|.select2-container--admin-autocomplete .select2-results__option[aria-disabled=true] {\n225|    color: var(--body-quiet-color);\n226|}\n227|\n228|.select2-container--admin-autocomplete .select2-results__option[aria-selected=true] {\n229|    background-color: var(--selected-bg);\n230|    color: var(--body-fg);\n231|}\n232|\n233|.select2-container--admin-autocomplete .select2-results__option .select2-results__option {\n234|    padding-left: 1em;\n235|}\n236|\n237|.select2-container--admin-autocomplete .select2-results__option .select2-results__option .select2-results__group {\n238|    padding-left: 0;\n239|}\n240|\n241|.select2-container--admin-autocomplete .select2-results__option .select2-results__option .select2-results__option {\n242|    margin-left: -1em;\n243|    padding-left: 2em;\n244|}\n245|\n246|.select2-container--admin-autocomplete .select2-results__option .select2-results__option .select2-results__option .select2-results__option {\n247|    margin-left: -2em;\n248|    padding-left: 3em;\n249|}\n250|\n251|.select2-container--admin-autocomplete .select2-results__option .select2-results__option .select2-results__option .select2-results__option .select2-results__option {\n252|    margin-left: -3em;\n253|    padding-left: 4em;\n254|}\n255|\n256|.select2-container--admin-autocomplete .select2-results__option .select2-results__option .select2-results__option .select2-results__option .select2-results__option .select2-results__option {\n257|    margin-left: -4em;\n258|    padding-left: 5em;\n259|}\n260|\n261|.select2-container--admin-autocomplete .select2-results__option .select2-results__option .select2-results__option .select2-results__option .select2-results__option .select2-results__option .select2-results__option {\n262|    margin-left: -5em;\n263|    padding-left: 6em;\n264|}\n265|\n266|.select2-container--admin-autocomplete .select2-results__option--highlighted[aria-selected] {\n267|    background-color: var(--primary);\n268|    color: var(--primary-fg);\n269|}\n270|\n271|.select2-container--admin-autocomplete .select2-results__group {\n272|    cursor: default;\n273|    display: block;\n274|    padding: 6px;\n275|}\n276|\n```"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:46.400496615Z"
+          }
+        },
+        {
+          "type": "ai.koog.prompt.message.Message.User",
+          "parts": [
+            {
+              "type": "text",
+              "text": "# Constraints\nIn the following tasks, do not extract meaning from comments within files\n\n# Task 1: Extract External Services\nList all ExternalTcpService that can be inferred from this code.\nIf the name of external service used cannot be determined, then do not include it.\nIf this code does not perform any registration of routes in an HTTP server, return an empty list for endpoints.\nThe start and end line must capture the entire syntactic chunk that infers the external service\n\n# Task 2: Extract Security Schemes\nList all the HttpSecurityScheme that are configured by this code.\nList all the HttpSecurityScheme that are configured by this code.\nThe start and end line must capture the entire syntactic configuring the scheme\n\n# Task 4: Extract Environment Variables\nList all EnvVars accessed by this code.\n--ANTHROPIC-CACHE--"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:22:46.400577014Z"
+          }
+        }
+      ],
+      "id": "",
+      "params": {
+        "temperature": 1.0,
+        "schema": {
+          "type": "ai.koog.prompt.params.LLMParams.Schema.JSON.Standard",
+          "name": "ExtractedSemanticOutput",
+          "schema": {
+            "$id": "ExtractedSemanticOutput",
+            "$defs": {
+              "io.kerno.agent.index.ExternalTcpService": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "lineStart": {
+                    "type": "integer",
+                    "description": "The first line of code communicating with this external service, ignoring comments"
+                  },
+                  "lineEnd": {
+                    "type": "integer",
+                    "description": "The last line of code communicating with this external service, ignoring comments"
+                  }
+                },
+                "required": [
+                  "name",
+                  "lineStart",
+                  "lineEnd"
+                ],
+                "additionalProperties": false
+              },
+              "io.kerno.agent.index.HttpSecurityScheme": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "http",
+                      "apiKey",
+                      "openIdConnect",
+                      "oauth2"
+                    ],
+                    "description": "The first line of code implying this security scheme, ignoring comments"
+                  },
+                  "lineStart": {
+                    "type": "integer",
+                    "description": "The first line of code implying this security scheme, ignoring comments"
+                  },
+                  "lineEnd": {
+                    "type": "integer",
+                    "description": "The last line of code implying this security scheme, ignoring comments"
+                  }
+                },
+                "required": [
+                  "type",
+                  "lineStart",
+                  "lineEnd"
+                ],
+                "additionalProperties": false
+              },
+              "io.kerno.agent.index.EnvVar": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "lineStart": {
+                    "type": "integer",
+                    "description": "The first line of code reading this environment variable, ignoring comments"
+                  },
+                  "lineEnd": {
+                    "type": "integer",
+                    "description": "The last line of code reading this environment variable, ignoring comments"
+                  }
+                },
+                "required": [
+                  "key",
+                  "lineStart",
+                  "lineEnd"
+                ],
+                "additionalProperties": false
+              },
+              "io.kerno.agent.index.ExtractedSemanticOutput": {
+                "type": "object",
+                "properties": {
+                  "externalServices": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/io.kerno.agent.index.ExternalTcpService"
+                    }
+                  },
+                  "securitySchemes": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/io.kerno.agent.index.HttpSecurityScheme"
+                    }
+                  },
+                  "envVars": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/io.kerno.agent.index.EnvVar"
+                    }
+                  }
+                },
+                "required": [
+                  "externalServices",
+                  "securitySchemes",
+                  "envVars"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "type": "object",
+            "properties": {
+              "externalServices": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/io.kerno.agent.index.ExternalTcpService"
+                }
+              },
+              "securitySchemes": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/io.kerno.agent.index.HttpSecurityScheme"
+                }
+              },
+              "envVars": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/io.kerno.agent.index.EnvVar"
+                }
+              }
+            },
+            "required": [
+              "externalServices",
+              "securitySchemes",
+              "envVars"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  }
+}

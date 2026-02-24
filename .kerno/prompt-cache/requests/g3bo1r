@@ -1,0 +1,203 @@
+{
+  "response": [
+    {
+      "type": "ai.koog.prompt.message.Message.Assistant",
+      "parts": [
+        {
+          "type": "text",
+          "text": "{\"envVars\":[],\"externalServices\":[],\"securitySchemes\":[]}"
+        }
+      ],
+      "metaInfo": {
+        "timestamp": "2026-02-24T13:23:25.97423655Z",
+        "totalTokensCount": 2096,
+        "inputTokensCount": 1555,
+        "outputTokensCount": 541
+      },
+      "finishReason": "stop"
+    }
+  ],
+  "request": {
+    "prompt": {
+      "messages": [
+        {
+          "type": "ai.koog.prompt.message.Message.System",
+          "parts": [
+            {
+              "text": "You are a precise code analyzer. Extract only what is explicitly present in the code or derivable from the file path.\nDo not speculate, infer, or guess about what might exist - only report what you can directly observe.\nWhen uncertain, return empty results rather than guessing.\n"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:23:20.21108768Z"
+          }
+        },
+        {
+          "type": "ai.koog.prompt.message.Message.User",
+          "parts": [
+            {
+              "type": "text",
+              "text": "# staticfiles/rest_framework/docs/css/highlight.css\nNote: the following text has been prefixed with line numbers and a | which is not part of the original content\n```css\n1|/*\n2|This is the GitHub theme for highlight.js\n3|\n4|github.com style (c) Vasily Polovnyov <vast@whiteants.net>\n5|\n6|*/\n7|\n8|.hljs {\n9|  display: block;\n10|  overflow-x: auto;\n11|  padding: 0.5em;\n12|  color: #333;\n13|  -webkit-text-size-adjust: none;\n14|}\n15|\n16|.hljs-comment,\n17|.diff .hljs-header,\n18|.hljs-javadoc {\n19|  color: #998;\n20|  font-style: italic;\n21|}\n22|\n23|.hljs-keyword,\n24|.css .rule .hljs-keyword,\n25|.hljs-winutils,\n26|.nginx .hljs-title,\n27|.hljs-subst,\n28|.hljs-request,\n29|.hljs-status {\n30|  color: #333;\n31|  font-weight: bold;\n32|}\n33|\n34|.hljs-number,\n35|.hljs-hexcolor,\n36|.ruby .hljs-constant {\n37|  color: #008080;\n38|}\n39|\n40|.hljs-string,\n41|.hljs-tag .hljs-value,\n42|.hljs-phpdoc,\n43|.hljs-dartdoc,\n44|.tex .hljs-formula {\n45|  color: #d14;\n46|}\n47|\n48|.hljs-title,\n49|.hljs-id,\n50|.scss .hljs-preprocessor {\n51|  color: #900;\n52|  font-weight: bold;\n53|}\n54|\n55|.hljs-list .hljs-keyword,\n56|.hljs-subst {\n57|  font-weight: normal;\n58|}\n59|\n60|.hljs-class .hljs-title,\n61|.hljs-type,\n62|.vhdl .hljs-literal,\n63|.tex .hljs-command {\n64|  color: #458;\n65|  font-weight: bold;\n66|}\n67|\n68|.hljs-tag,\n69|.hljs-tag .hljs-title,\n70|.hljs-rule .hljs-property,\n71|.django .hljs-tag .hljs-keyword {\n72|  color: #000080;\n73|  font-weight: normal;\n74|}\n75|\n76|.hljs-attribute,\n77|.hljs-variable,\n78|.lisp .hljs-body,\n79|.hljs-name {\n80|  color: #008080;\n81|}\n82|\n83|.hljs-regexp {\n84|  color: #009926;\n85|}\n86|\n87|.hljs-symbol,\n88|.ruby .hljs-symbol .hljs-string,\n89|.lisp .hljs-keyword,\n90|.clojure .hljs-keyword,\n91|.scheme .hljs-keyword,\n92|.tex .hljs-special,\n93|.hljs-prompt {\n94|  color: #990073;\n95|}\n96|\n97|.hljs-built_in {\n98|  color: #0086b3;\n99|}\n100|\n101|.hljs-preprocessor,\n102|.hljs-pragma,\n103|.hljs-pi,\n104|.hljs-doctype,\n105|.hljs-shebang,\n106|.hljs-cdata {\n107|  color: #999;\n108|  font-weight: bold;\n109|}\n110|\n111|.hljs-deletion {\n112|  background: #fdd;\n113|}\n114|\n115|.hljs-addition {\n116|  background: #dfd;\n117|}\n118|\n119|.diff .hljs-change {\n120|  background: #0086b3;\n121|}\n122|\n123|.hljs-chunk {\n124|  color: #aaa;\n125|}\n126|\n```"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:23:20.211218319Z"
+          }
+        },
+        {
+          "type": "ai.koog.prompt.message.Message.User",
+          "parts": [
+            {
+              "type": "text",
+              "text": "# Constraints\nIn the following tasks, do not extract meaning from comments within files\n\n# Task 1: Extract External Services\nList all ExternalTcpService that can be inferred from this code.\nIf the name of external service used cannot be determined, then do not include it.\nIf this code does not perform any registration of routes in an HTTP server, return an empty list for endpoints.\nThe start and end line must capture the entire syntactic chunk that infers the external service\n\n# Task 2: Extract Security Schemes\nList all the HttpSecurityScheme that are configured by this code.\nList all the HttpSecurityScheme that are configured by this code.\nThe start and end line must capture the entire syntactic configuring the scheme\n\n# Task 4: Extract Environment Variables\nList all EnvVars accessed by this code.\n--ANTHROPIC-CACHE--"
+            }
+          ],
+          "metaInfo": {
+            "timestamp": "2026-02-24T13:23:20.211244161Z"
+          }
+        }
+      ],
+      "id": "",
+      "params": {
+        "temperature": 1.0,
+        "schema": {
+          "type": "ai.koog.prompt.params.LLMParams.Schema.JSON.Standard",
+          "name": "ExtractedSemanticOutput",
+          "schema": {
+            "$id": "ExtractedSemanticOutput",
+            "$defs": {
+              "io.kerno.agent.index.ExternalTcpService": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "lineStart": {
+                    "type": "integer",
+                    "description": "The first line of code communicating with this external service, ignoring comments"
+                  },
+                  "lineEnd": {
+                    "type": "integer",
+                    "description": "The last line of code communicating with this external service, ignoring comments"
+                  }
+                },
+                "required": [
+                  "name",
+                  "lineStart",
+                  "lineEnd"
+                ],
+                "additionalProperties": false
+              },
+              "io.kerno.agent.index.HttpSecurityScheme": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "http",
+                      "apiKey",
+                      "openIdConnect",
+                      "oauth2"
+                    ],
+                    "description": "The first line of code implying this security scheme, ignoring comments"
+                  },
+                  "lineStart": {
+                    "type": "integer",
+                    "description": "The first line of code implying this security scheme, ignoring comments"
+                  },
+                  "lineEnd": {
+                    "type": "integer",
+                    "description": "The last line of code implying this security scheme, ignoring comments"
+                  }
+                },
+                "required": [
+                  "type",
+                  "lineStart",
+                  "lineEnd"
+                ],
+                "additionalProperties": false
+              },
+              "io.kerno.agent.index.EnvVar": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "lineStart": {
+                    "type": "integer",
+                    "description": "The first line of code reading this environment variable, ignoring comments"
+                  },
+                  "lineEnd": {
+                    "type": "integer",
+                    "description": "The last line of code reading this environment variable, ignoring comments"
+                  }
+                },
+                "required": [
+                  "key",
+                  "lineStart",
+                  "lineEnd"
+                ],
+                "additionalProperties": false
+              },
+              "io.kerno.agent.index.ExtractedSemanticOutput": {
+                "type": "object",
+                "properties": {
+                  "externalServices": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/io.kerno.agent.index.ExternalTcpService"
+                    }
+                  },
+                  "securitySchemes": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/io.kerno.agent.index.HttpSecurityScheme"
+                    }
+                  },
+                  "envVars": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/io.kerno.agent.index.EnvVar"
+                    }
+                  }
+                },
+                "required": [
+                  "externalServices",
+                  "securitySchemes",
+                  "envVars"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "type": "object",
+            "properties": {
+              "externalServices": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/io.kerno.agent.index.ExternalTcpService"
+                }
+              },
+              "securitySchemes": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/io.kerno.agent.index.HttpSecurityScheme"
+                }
+              },
+              "envVars": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/io.kerno.agent.index.EnvVar"
+                }
+              }
+            },
+            "required": [
+              "externalServices",
+              "securitySchemes",
+              "envVars"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  }
+}

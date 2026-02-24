@@ -1,0 +1,285 @@
+{
+    "endpoints": [
+        {
+            "location": {
+                "filePath": "articles/views.py",
+                "startLine": 46,
+                "endLine": 88
+            },
+            "method": "POST",
+            "path": "/articles/{id}/favorite/"
+        },
+        {
+            "location": {
+                "filePath": "articles/views.py",
+                "startLine": 46,
+                "endLine": 88
+            },
+            "method": "DELETE",
+            "path": "/articles/{id}/favorite/"
+        },
+        {
+            "location": {
+                "filePath": "articles/views.py",
+                "startLine": 89,
+                "endLine": 111
+            },
+            "method": "GET",
+            "path": "/articles/feed/"
+        }
+    ],
+    "envVars": [
+        {
+            "location": {
+                "filePath": "config/wsgi.py",
+                "startLine": 14,
+                "endLine": 14
+            },
+            "key": "DJANGO_SETTINGS_MODULE"
+        },
+        {
+            "location": {
+                "filePath": "manage.py",
+                "startLine": 9,
+                "endLine": 9
+            },
+            "key": "DJANGO_SETTINGS_MODULE"
+        },
+        {
+            "location": {
+                "filePath": "docker-compose.yml",
+                "startLine": 27,
+                "endLine": 27
+            },
+            "key": "POSTGRES_USER"
+        },
+        {
+            "location": {
+                "filePath": "docker-compose.yml",
+                "startLine": 28,
+                "endLine": 28
+            },
+            "key": "POSTGRES_PASSWORD"
+        },
+        {
+            "location": {
+                "filePath": "docker-compose.yml",
+                "startLine": 29,
+                "endLine": 29
+            },
+            "key": "POSTGRES_DB"
+        }
+    ],
+    "securitySchemes": [
+        {
+            "location": {
+                "filePath": "config/settings.py",
+                "startLine": 148,
+                "endLine": 150
+            },
+            "type": "http"
+        },
+        {
+            "location": {
+                "filePath": "comments/tests.py",
+                "startLine": 20,
+                "endLine": 22
+            },
+            "type": "apiKey"
+        }
+    ],
+    "basePaths": [
+        {
+            "location": {
+                "filePath": "accounts/urls.py",
+                "startLine": 7,
+                "endLine": 7
+            },
+            "path": "/profiles"
+        },
+        {
+            "location": {
+                "filePath": "accounts/urls.py",
+                "startLine": 11,
+                "endLine": 11
+            },
+            "path": "/users/login"
+        },
+        {
+            "location": {
+                "filePath": "accounts/urls.py",
+                "startLine": 12,
+                "endLine": 12
+            },
+            "path": "/users"
+        },
+        {
+            "location": {
+                "filePath": "accounts/urls.py",
+                "startLine": 13,
+                "endLine": 13
+            },
+            "path": "/user"
+        },
+        {
+            "location": {
+                "filePath": "config/urls.py",
+                "startLine": 39,
+                "endLine": 39
+            },
+            "path": "admin/"
+        },
+        {
+            "location": {
+                "filePath": "config/urls.py",
+                "startLine": 40,
+                "endLine": 40
+            },
+            "path": "swagger/"
+        },
+        {
+            "location": {
+                "filePath": "config/urls.py",
+                "startLine": 41,
+                "endLine": 41
+            },
+            "path": "api/"
+        },
+        {
+            "location": {
+                "filePath": "config/urls.py",
+                "startLine": 42,
+                "endLine": 42
+            },
+            "path": "api/"
+        },
+        {
+            "location": {
+                "filePath": "config/urls.py",
+                "startLine": 43,
+                "endLine": 43
+            },
+            "path": "api/"
+        },
+        {
+            "location": {
+                "filePath": "comments/urls.py",
+                "startLine": 6,
+                "endLine": 6
+            },
+            "path": "/articles/{slug}/comments"
+        },
+        {
+            "location": {
+                "filePath": "comments/urls.py",
+                "startLine": 7,
+                "endLine": 7
+            },
+            "path": "/articles/{slug}/comments/{id}"
+        },
+        {
+            "location": {
+                "filePath": "articles/tests.py",
+                "startLine": 40,
+                "endLine": 40
+            },
+            "path": "/api/articles"
+        },
+        {
+            "location": {
+                "filePath": "articles/tests.py",
+                "startLine": 47,
+                "endLine": 47
+            },
+            "path": "/api/articles/feed"
+        },
+        {
+            "location": {
+                "filePath": "articles/tests.py",
+                "startLine": 53,
+                "endLine": 53
+            },
+            "path": "/api/articles"
+        },
+        {
+            "location": {
+                "filePath": "articles/tests.py",
+                "startLine": 61,
+                "endLine": 61
+            },
+            "path": "/api/articles/{slug}"
+        },
+        {
+            "location": {
+                "filePath": "articles/tests.py",
+                "startLine": 90,
+                "endLine": 90
+            },
+            "path": "/api/articles/{slug}"
+        },
+        {
+            "location": {
+                "filePath": "articles/tests.py",
+                "startLine": 97,
+                "endLine": 97
+            },
+            "path": "/api/articles/{slug}/favorite"
+        },
+        {
+            "location": {
+                "filePath": "articles/tests.py",
+                "startLine": 104,
+                "endLine": 104
+            },
+            "path": "/api/articles/{slug}/favorite"
+        },
+        {
+            "location": {
+                "filePath": "articles/tests.py",
+                "startLine": 112,
+                "endLine": 112
+            },
+            "path": "/api/tags"
+        },
+        {
+            "location": {
+                "filePath": "articles/urls.py",
+                "startLine": 11,
+                "endLine": 11
+            },
+            "path": "/"
+        },
+        {
+            "location": {
+                "filePath": "config/settings.py",
+                "startLine": 134,
+                "endLine": 134
+            },
+            "path": "static/"
+        },
+        {
+            "location": {
+                "filePath": "comments/tests.py",
+                "startLine": 36,
+                "endLine": 36
+            },
+            "path": "/api/articles/{id}/comments"
+        },
+        {
+            "location": {
+                "filePath": "comments/tests.py",
+                "startLine": 41,
+                "endLine": 41
+            },
+            "path": "/api/articles/{id}/comments"
+        },
+        {
+            "location": {
+                "filePath": "comments/tests.py",
+                "startLine": 59,
+                "endLine": 59
+            },
+            "path": "/api/articles/{id}/comments/{id}"
+        }
+    ]
+}
